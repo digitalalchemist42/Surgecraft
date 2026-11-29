@@ -17,10 +17,10 @@ Source: Full Rules, Map Layouts (printed pages 115-124), and Part 9.3 Battlefiel
 - Images are the printed maps cropped at 150 dpi (the placed image is larger than the part that shows on the page, so the crop keeps only the visible map). Piece positions are not transcribed as data.
 - The Battlefield Setup order in the app is a short restatement of Part 9.3, not the printed wording. The Terrain Density Guidelines are not in the app (owner chose maps, roll and setup steps only).
 
-## v1.10.26 cards from photographs (2026-11-15, updated 2026-11-17 twice) — PREVIEW, no costs
+## v1.10.26 cards from photographs (2026-11-15, updated 2026-11-17 twice, 2026-11-28) — PREVIEW; Stukov's Forces set priced from starcraft-builder.com
 Source: the owner's photographs of printed v1.10.26 cards. Archon has published no card sheets and no cost table for these (downloads page checked 15 Nov 2026: cost table still 10.2026). Every entry is `provisional` (shown as PREVIEW) in `cards_1010.py`.
 
-**Owner decision:** usable in the builder at **0 Minerals / 0 Gas** until a cost table lists them; a roster holding any of them gets a warning. Compositions are an assumption (largest model count of each Supply bracket of 1 or more).
+**Owner decision:** usable in the builder at **0 Minerals / 0 Gas** until a cost table lists them; a roster holding any of them gets a warning. Compositions are an assumption (largest model count of each Supply bracket of 1 or more). Exception since 28 Nov 2026: the Stukov's Forces set (below).
 
 **Added (12 units, 9 cards):** Firebat; Reaver, Scarab, Solarite Scarab, Phasing Scarab (summoned); Alarak; Slayer (Stalker); Tal'darim Pylon (summoned); Infested Marine; Infested Trooper (Infested Marine); Stukov; Infested Missile Turret (summoned). Cards: Tal'darim and Stukov's Forces (Faction), Robotics Support Bay, Infested Command Center, Infested Barracks, Hive (Tactical), Weighted Pustule, Hungering Infestation, Healing Pathogen (Virus).
 
@@ -36,17 +36,27 @@ Source: the owner's photographs of printed v1.10.26 cards. Archon has published 
 - **Robotics Support Bay** (Tactical Card): **UNIQUE**, tag Protoss, **Supply 2x Elite**, PE 1.
 - Every other card in this set matches the earlier transcription. Card art for both cards is now cut from their art faces (`upd1110/art3.py`).
 
+**28 Nov 2026 — Stukov's Forces costs and slots from starcraft-builder.com.** Source: https://www.starcraft-builder.com/en/new-list with the Stukov's Forces Faction Card, every command card and unit opened and read on 28 Nov 2026. That site also marks these PREVIEW and does not say where its figures come from; no Archon cost table lists them yet. **Owner decision (28 Nov 2026):** use its costs, keep the entries PREVIEW. Each changed entry has `cost_source: "starcraft-builder.com (28 Nov 2026)"`, and the roster check now gives a separate warning for these ("unofficial costs and slots") instead of the 0-cost warning. Firebat, the Tal'darim set, Reaver, Alarak and Slayer are unchanged (still 0).
+- **Stukov's Forces:** slots **4x Core, 2x Elite, 1x Hero**, BM 1.
+- **Tactical:** Infested Command Center 30 gas, 1x Elite, BM 1, **UNIQUE**; Infested Barracks 30 gas, 1x Core, BM 1; Hive 35 gas, 1x Core + 1x Elite, BM 1, **UNIQUE**. Tags still recorded as Zerg only (the site shows none).
+- **Virus:** Healing Pathogen 0 gas, Weighted Pustule 5, Hungering Infestation 10.
+- **Stukov:** 1 model, Supply 1, **240**. **Plague Warden and Bio-Kill Switch moved from upgrades to built-in abilities** (owner decision): the photographed card prints them on its upgrade side, but the site lists them as abilities and gives no upgrade cost for either. Stukov has no upgrades.
+- **Infested Marine:** one composition only, **6 models, Supply 2, 160** (the assumed 3-model composition is removed). Upgrades: Burrow Ambush 20, Infested Missile Launcher - Acid Blast 20, Infested Missile Launcher - Scourgeshot 20, Plagued Munitions 10, Wild Mutation 10.
+- **Infested Trooper:** **Army Slot Elite** (earlier assumed Core); 3 models, Supply 1, **210**; no upgrades.
+- Infested Missile Turret: summoned, no cost; tagged with the same `cost_source` so it is grouped in the same roster warning.
+- Cross-check: every stat, weapon, ability and existing cost the site shows for the other units in a Stukov's Forces list (Zerg units, Goliath, Siege Tank, Roachling) matches this dataset. The site also lets Kerrigan and Zagara join Stukov's Forces, which this dataset already allows (both are tagged Zerg only).
+
 **Stukov's Forces (Faction Card, BM 1):**
 - **Ashes of the UED** is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags may be added (currently Goliath and Siege Tank). The roster check notes for each that it gains the Infested Combat Tag, its CP costs count as BM and it cannot gain the BURROWED Status. The battle tracker already pays every cost with the army's own resource cards, so these costs are paid with BM cards; the cards themselves still print "CP". Stored on the card as `army_building`.
 - **Infestation** asks for exactly one **Virus Card** (a new card type). Stored on the card as `required_card`; the roster keeps the Virus Card in the same field as a Creep Card (`creepId`).
 - **Hostile Incubation** sets the Infested Missile Turret (summoned, tags Zerg + Stukov's Forces).
-- Not photographed: its army slots (so it **provides no slots yet**: every unit in a Stukov's Forces roster shows a slot error until they are known). Tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as on every other Faction Card.
+- Not photographed: its army slot side. Slots now from starcraft-builder.com (see 28 Nov above). Tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as on every other Faction Card.
 
 **Virus Cards — assumption:** Weighted Pustule, Hungering Infestation and Healing Pathogen were photographed on their rules side only, which does not print the card type. They are recorded as **Virus Cards** (not Creep Cards) because Stukov's Forces requires a Virus Card and no other card fits, and their rules (Stukov's Creep, INFESTATION effects) belong to that faction. As Virus Cards they are offered only to Stukov's Forces; other Zerg factions no longer see them as Creep options.
 
 **Not photographed, so unknown or assumed:**
-- Upgrade sides of Alarak, Slayer and Infested Trooper: army slot assumed (Hero, Elite, Core); role, base and any upgrades unknown.
-- Slot side of Stukov's Forces, Infested Command Center, Infested Barracks, Hive: slots `{}`, Unique and tags unknown These cards provide no slots yet.
+- Upgrade sides of Alarak, Slayer and Infested Trooper: army slot assumed for Alarak (Hero) and Slayer (Elite); Infested Trooper's Elite is from starcraft-builder.com. Role, base and any upgrades unknown.
+- Slot side of Stukov's Forces, Infested Command Center, Infested Barracks, Hive: not photographed; slots and Unique now from starcraft-builder.com, faction tags still unknown (recorded as Zerg only).
 - Card type, tags and Unique of the three Virus Cards (see above).
 - Role and base of the summoned units; the Scarab's Combat Tags line (cut off; taken from the other two Scarabs).
 

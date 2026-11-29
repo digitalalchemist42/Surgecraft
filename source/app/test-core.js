@@ -136,6 +136,21 @@ console.log("\n" + C.rosterText(r));
   const gv = C.validate(sf);
   eq("a Goliath in Stukov's Forces is legal by tags and gets the Infested note", [gv.some(v => v.level === "error" && /Goliath.*has tags/.test(v.msg)), gv.some(v => v.level === "info" && /Goliath.*Ashes of the UED.*Infested.*BM.*BURROWED/.test(v.msg))], [false, true]);
   eq("the Infested Missile Turret is summonable by Stukov's Forces", require("./battle-core.js").summonable(C, sf).some(u => u.id === "infested-missile-turret"), true);
+  // Stukov's Forces costs and slots from starcraft-builder.com (28 Nov 2026): still PREVIEW, but no longer 0
+  const sk = C.newRoster(); sk.race = "Zerg"; sk.factionId = "stukovs-forces";
+  eq("Stukov's Forces gives 4 Core, 2 Elite, 1 Hero", [C.slots(sk).available.Core, C.slots(sk).available.Elite, C.slots(sk).available.Hero, C.slots(sk).available.Support], [4, 2, 1, 0]);
+  eq("Stukov 240, Infested Trooper 210 (Elite)", [C.entryCost(C.newEntry("stukov")).total, C.entryCost(C.newEntry("infested-trooper")).total, C.units["infested-trooper"].army_slot], [240, 210, "Elite"]);
+  eq("Stukov: Plague Warden and Bio-Kill Switch are built-in abilities, no upgrades", [["Plague Warden", "Bio-Kill Switch"].every(n => C.units["stukov"].abilities.some(a => a.name === n)), C.units["stukov"].upgrades.length], [true, 0]);
+  const imu = C.newEntry("infested-marine"); imu.upgrades.push("Plagued Munitions");
+  eq("Infested Marine with Plagued Munitions: 170", C.entryCost(imu).total, 170);
+  eq("Stukov's Forces cards: gas, slots, Unique", ["infested-command-center","infested-barracks","hive"].map(id => [C.cards[id].gas_cost, C.cards[id].slots, C.cards[id].unique]),
+     [[30, {Elite: 1}, true], [30, {Core: 1}, false], [35, {Core: 1, Elite: 1}, true]]);
+  eq("Virus Card gas: Healing Pathogen 0, Weighted Pustule 5, Hungering Infestation 10", ["healing-pathogen","weighted-pustule","hungering-infestation"].map(id => C.cards[id].gas_cost), [0, 5, 10]);
+  sk.creepId = "hungering-infestation"; sk.tactical["hive"] = 1; sk.units.push(C.newEntry("stukov"), C.newEntry("infested-trooper"), C.newEntry("infested-marine"));
+  const skt = C.totals(sk), skv = C.validate(sk);
+  eq("Stukov's Forces roster totals", [skt.minerals, skt.gas, skt.supply], [610, 45, 4]);
+  eq("Stukov's Forces roster: no slot errors", skv.filter(v => v.level === "error" && /slot/i.test(v.msg)).map(v => v.msg), []);
+  eq("unofficial-cost PREVIEW warning names the source, and no 0-cost warning", [skv.some(v => v.level === "warn" && /unofficial costs and slots from starcraft-builder\.com/.test(v.msg) && /Stukov/.test(v.msg) && /Hive/.test(v.msg)), skv.some(v => /counted as 0 Minerals/.test(v.msg))], [true, false]);
   // Tal'darim and Robotics Support Bay: slot sides photographed 17 Nov 2026
   const tdr = C.newRoster(); tdr.race = "Protoss"; tdr.factionId = "taldarim";
   eq("Tal'darim gives 4 Core, 1 Elite, 1 Hero", [C.slots(tdr).available.Core, C.slots(tdr).available.Elite, C.slots(tdr).available.Hero, C.slots(tdr).available.Support], [4, 1, 1, 0]);
@@ -143,7 +158,7 @@ console.log("\n" + C.rosterText(r));
   eq("Robotics Support Bay adds 2 Elite and is Unique", [C.slots(tdr).available.Elite, C.cards["robotics-support-bay"].unique], [3, true]);
   tdr.units.push(C.newEntry("alarak"), C.newEntry("slayer"));
   eq("a Tal'darim roster with Alarak and a Slayer has no slot or tag errors", C.validate(tdr).filter(v => v.level === "error" && /slots|has tags/.test(v.msg)).map(v => v.msg), []);
-  const im = C.newEntry("infested-marine"); eq("Infested Marine: 3 models Supply 1, 6 models Supply 2 (sharp photo)", [im.models, C.entryCost(im).supply, (im.models = 6, C.entryCost(im).supply)], [3, 1, 2]);
+  const im = C.newEntry("infested-marine"); eq("Infested Marine: one composition, 6 models, Supply 2, 160 (starcraft-builder.com)", [C.units["infested-marine"].compositions.length, im.models, C.entryCost(im).supply, C.entryCost(im).total], [1, 6, 2, 160]);
   eq("new units carry card version, role and base", [C.units["tassadar"].card_version, C.units["defiler"].combat_role, C.units["zagara"].base_mm], ["v1.09.26", "Lifesaver", 100]);
   eq("Holo Decoy combat tags as printed", C.units["holo-decoy"].combat_tags, ["Psionic", "Ground"]);
   eq("Zagara's Broodmother kept as a built-in ability (no table price)", [C.units["zagara"].abilities.some(a => a.name === "Broodmother"), C.units["zagara"].upgrades.length], [true, 0]);

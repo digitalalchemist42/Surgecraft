@@ -6887,8 +6887,7 @@
      "cost": null,
      "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends.",
      "cost_by_composition": [
-      0,
-      0
+      20
      ]
     },
     {
@@ -6911,8 +6910,7 @@
      "replaces": "Infested C-14 Rifle",
      "specialist": true,
      "cost_by_composition": [
-      0,
-      0
+      20
      ]
     },
     {
@@ -6933,8 +6931,7 @@
      "replaces": "Infested C-14 Rifle",
      "specialist": true,
      "cost_by_composition": [
-      0,
-      0
+      20
      ]
     },
     {
@@ -6945,8 +6942,7 @@
      "cost": null,
      "text": "Immediately after an attack with the Infested C-14 Rifle, if the attacked Unit suffered Damage, it also suffers NON-LETHAL DAMAGE (1).",
      "cost_by_composition": [
-      0,
-      0
+      10
      ]
     },
     {
@@ -6964,8 +6960,7 @@
      "replaces": "Infested C-14 Rifle",
      "specialist": false,
      "cost_by_composition": [
-      0,
-      0
+      10
      ]
     }
    ],
@@ -6974,18 +6969,15 @@
    ],
    "notes": [
     "Wild Mutation is a Close Combat weapon printed 'FOR Infested C-14 Rifle' (a ranged weapon). Reproduced as printed.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "starcraft-builder.com offers one composition only: 6 models, Supply 2, 160 Minerals.",
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": [
     {
-     "models": 3,
-     "minerals": 0,
-     "supply": 1
-    },
-    {
      "models": 6,
-     "minerals": 0,
+     "minerals": 160,
      "supply": 2
     }
    ]
@@ -6998,7 +6990,7 @@
     "Zerg",
     "Stukov's Forces"
    ],
-   "army_slot": "Core",
+   "army_slot": "Elite",
    "combat_role": null,
    "combat_range_indicator": null,
    "base_mm": null,
@@ -7115,14 +7107,15 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Core (as the Infested Marine); combat role, base size and any upgrades are unknown.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "The upgrade side of this card was not photographed. Army Slot Elite is from starcraft-builder.com (earlier assumed Core); combat role and base size are unknown. The builder shows no upgrades.",
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": [
     {
      "models": 3,
-     "minerals": 0,
+     "minerals": 210,
      "supply": 1
     }
    ]
@@ -7170,6 +7163,14 @@
     },
     {
      "kind": "ability",
+     "phase": "Any",
+     "name": "Plague Warden",
+     "type": "Passive",
+     "cost": null,
+     "text": "Treat the Supply characteristic of any Enemy Unit that has the INFESTATION Status and is Within 6\" as reduced by 1 (to a minimum of 0) for Controlling and Contesting Mission Markers, and completing objectives."
+    },
+    {
+     "kind": "ability",
      "phase": "Movement",
      "name": "Spread Infestation",
      "type": "Active",
@@ -7191,6 +7192,14 @@
      "type": "Reaction",
      "cost": "1 BM",
      "text": "Immediately after this Unit resolves a Ranged Attack against an Enemy Unit, the target Unit gains the DEBUFF Armour (1)."
+    },
+    {
+     "kind": "ability",
+     "phase": "Assault",
+     "name": "Bio-Kill Switch",
+     "type": "Active",
+     "cost": "0 BM",
+     "text": "Each Enemy Unit with the INFESTATION Status on the Battlefield suffers Damage (2). Immediately after this Special Ability is resolved, Remove the INFESTATION Status from Units that suffered Damage."
     },
     {
      "kind": "ability",
@@ -7233,39 +7242,18 @@
      "specialist": false
     }
    ],
-   "upgrades": [
-    {
-     "kind": "ability",
-     "phase": "Any",
-     "name": "Plague Warden",
-     "type": "Passive",
-     "cost": null,
-     "text": "Treat the Supply characteristic of any Enemy Unit that has the INFESTATION Status and is Within 6\" as reduced by 1 (to a minimum of 0) for Controlling and Contesting Mission Markers, and completing objectives.",
-     "cost_by_composition": [
-      0
-     ]
-    },
-    {
-     "kind": "ability",
-     "phase": "Assault",
-     "name": "Bio-Kill Switch",
-     "type": "Active",
-     "cost": "0 BM",
-     "text": "Each Enemy Unit with the INFESTATION Status on the Battlefield suffers Damage (2). Immediately after this Special Ability is resolved, Remove the INFESTATION Status from Units that suffered Damage.",
-     "cost_by_composition": [
-      0
-     ]
-    }
-   ],
+   "upgrades": [],
    "corrections": [],
    "notes": [
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Plague Warden and Bio-Kill Switch are printed on the upgrade side of the photographed card but are stored as built-in abilities, as starcraft-builder.com shows them (no upgrade cost is listed for either) (owner decision, 28 Nov 2026).",
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": [
     {
      "models": 1,
-     "minerals": 0,
+     "minerals": 240,
      "supply": 1
     }
    ]
@@ -7369,10 +7357,10 @@
    "corrections": [],
    "notes": [
     "Combat role and base size are not on the photographed side. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
-    "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": []
   }
  ],
@@ -9164,7 +9152,11 @@
     "Stukov's Forces"
    ],
    "unique": true,
-   "slots": {},
+   "slots": {
+    "Core": 4,
+    "Elite": 2,
+    "Hero": 1
+   },
    "resource": {
     "type": "BM",
     "value": 1
@@ -9192,7 +9184,7 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed: its army slots are on the other side and are unknown, so it provides no slots yet. Faction tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as printed on every other Faction Card.",
+    "Only the rules side of this card was photographed. Army slots 4x Core, 2x Elite, 1x Hero and BM 1 are from starcraft-builder.com (28 Nov 2026). Faction tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as printed on every other Faction Card.",
     "Ashes of the UED is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags (currently Goliath and Siege Tank) may be added. The tracker pays their CP costs with BM cards."
    ],
    "provisional": true,
@@ -9213,6 +9205,7 @@
     "ability": "Infestation",
     "kind": "Virus"
    },
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 0
   },
   {
@@ -9256,8 +9249,10 @@
    "faction_tags": [
     "Zerg"
    ],
-   "unique": false,
-   "slots": {},
+   "unique": true,
+   "slots": {
+    "Elite": 1
+   },
    "resource": {
     "type": "BM",
     "value": 1
@@ -9279,11 +9274,12 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed: its army slots, Unique marking and faction tags are on the other side and are unknown, so it adds no slots yet.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); faction tags are not shown there and are recorded as Zerg only.",
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
-   "gas_cost": 0
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "gas_cost": 30
   },
   {
    "id": "infested-barracks",
@@ -9294,7 +9290,9 @@
     "Zerg"
    ],
    "unique": false,
-   "slots": {},
+   "slots": {
+    "Core": 1
+   },
    "resource": {
     "type": "BM",
     "value": 1
@@ -9310,11 +9308,12 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed: its army slots, Unique marking and faction tags are on the other side and are unknown, so it adds no slots yet.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); faction tags are not shown there and are recorded as Zerg only.",
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
-   "gas_cost": 0
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "gas_cost": 30
   },
   {
    "id": "hive",
@@ -9324,8 +9323,11 @@
    "faction_tags": [
     "Zerg"
    ],
-   "unique": false,
-   "slots": {},
+   "unique": true,
+   "slots": {
+    "Core": 1,
+    "Elite": 1
+   },
    "resource": {
     "type": "BM",
     "value": 1
@@ -9347,11 +9349,12 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed: its army slots, Unique marking and faction tags are on the other side and are unknown, so it adds no slots yet.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); faction tags are not shown there and are recorded as Zerg only.",
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
-   "gas_cost": 0
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "gas_cost": 35
   },
   {
    "id": "weighted-pustule",
@@ -9385,10 +9388,11 @@
    "corrections": [],
    "notes": [
     "Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
-   "gas_cost": 0
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "gas_cost": 5
   },
   {
    "id": "hungering-infestation",
@@ -9422,10 +9426,11 @@
    "corrections": [],
    "notes": [
     "Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
-   "gas_cost": 0
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "gas_cost": 10
   },
   {
    "id": "healing-pathogen",
@@ -9459,9 +9464,10 @@
    "corrections": [],
    "notes": [
     "Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 0
   }
  ],

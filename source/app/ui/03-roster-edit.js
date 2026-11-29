@@ -47,7 +47,7 @@ function entryById(uid){ return S.cur.units.filter(function(e){return e.uid===ui
 /* PREVIEW chip for a unit or card transcribed from photographs before a cost table lists it.
    panel: on a tile image, where the chip needs the panel background; lead: put a space in front. */
 function pvChip(x, panel, lead){
-  return x.provisional ? (lead?' ':'')+'<span class="chip uniq"'+(panel?' style="background:var(--panel)"':'')+' title="From photographs of the printed card; no published cost yet">Preview</span>' : '';
+  return x.provisional ? (lead?' ':'')+'<span class="chip uniq"'+(panel?' style="background:var(--panel)"':'')+' title="From photographs of the printed card; no Archon cost table yet">Preview</span>' : '';
 }
 function slotChips(slots){ return Object.keys(slots).map(function(s){ return '<span class="chip slot">+'+slots[s]+' '+esc(s)+'</span>'; }).join(""); }
 function tp(t){ return t ? '<span class="tp '+esc(t)+'">'+esc(t.toUpperCase())+'</span>' : ""; }

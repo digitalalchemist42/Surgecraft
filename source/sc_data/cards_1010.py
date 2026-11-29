@@ -1,12 +1,25 @@
 # Cards v1.10.26 (Wave 4), transcribed from the owner's photographs of the printed cards (15 Nov 2026).
-# No card PDF and no cost table exist for these yet, so every entry is provisional=True (the app labels it PREVIEW)
-# and every Mineral / Gas cost below is a 0 placeholder (owner decision, 15 Nov 2026).
+# No card PDF and no Archon cost table exist for these yet, so every entry is provisional=True (the app labels it PREVIEW)
+# and every Mineral / Gas cost below is a 0 placeholder (owner decision, 15 Nov 2026), except the Stukov's Forces entries,
+# which use starcraft-builder.com costs (owner decision, 28 Nov 2026).
 # Fields that are printed on a card side that was not photographed are left unknown (None / {}) or, where the
 # builder needs a value, filled with a stated assumption recorded in the entry's notes.
 from common import W, A, U
 
 V = "v1.10.26"
 NO_COST = "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+# Stukov's Forces entries carry the costs shown by starcraft-builder.com (owner decision, 28 Nov 2026). That site also marks
+# them PREVIEW and does not say where the figures come from, so they stay provisional until an Archon cost table lists them.
+BUILDER_SRC = "starcraft-builder.com (28 Nov 2026)"
+BUILDER_COST = ("Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; "
+                "not from an Archon cost table.")
+
+
+def builder_cost(x):
+    """Swap the 0-placeholder note for the builder-cost note and record the cost source."""
+    x["notes"] = [n for n in x["notes"] if n != NO_COST] + [BUILDER_COST]
+    x["cost_source"] = BUILDER_SRC
+    return x
 
 
 def O(**kw):
@@ -148,7 +161,7 @@ def DETONATION(n):
 
 
 ZERG = [
-    O(id="infested-marine", name="Infested Marine", race="Zerg", tags=["Zerg"], slot="Core", role="Damage Dealer", base_mm=40,
+    builder_cost(O(id="infested-marine", name="Infested Marine", race="Zerg", tags=["Zerg"], slot="Core", role="Damage Dealer", base_mm=40,
       stats=dict(speed="3/6", armour="4+", evade="6+", hp=2, size=2), supply=[("1-3", 1), ("4-6", 2)],
       combat_tags=["Biological", "Infested", "Light", "Ground"],
       abilities=[LIVE_FOR_THE_SWARM, DETONATION(1), DEV_CHARGE(2, "4+")],
@@ -162,31 +175,35 @@ ZERG = [
                 PLAGUED_MUNITIONS,
                 W("Combat", "Wild Mutation", "E", "Ground", "2", "3+", "Armoured", "D3+1", "1", [], replaces="Infested C-14 Rifle")],
       corrections=["Plagued Munitions printed 'NON-LETHAL Damage (1)'; shown as NON-LETHAL DAMAGE (1)."],
-      notes=["Wild Mutation is a Close Combat weapon printed 'FOR Infested C-14 Rifle' (a ranged weapon). Reproduced as printed."]),
-    O(id="infested-trooper", name="Infested Trooper (Infested Marine)", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot="Core", role=None, base_mm=None,
+      notes=["Wild Mutation is a Close Combat weapon printed 'FOR Infested C-14 Rifle' (a ranged weapon). Reproduced as printed.",
+             "starcraft-builder.com offers one composition only: 6 models, Supply 2, 160 Minerals."])),
+    builder_cost(O(id="infested-trooper", name="Infested Trooper (Infested Marine)", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot="Elite", role=None, base_mm=None,
       stats=dict(speed="3/6", armour="4+", evade="6+", hp=4, size=2), supply=[("1-1", 0), ("2-3", 1)],
       combat_tags=["Biological", "Infested", "Light", "Ground"],
       abilities=[LIVE_FOR_THE_SWARM, DETONATION(2), Z_BURROW_AMBUSH, SPREAD_INFESTATION, PLAGUED_MUNITIONS, DEV_CHARGE(2, "4+")],
       weapons=[W("Assault", "Infested C-14 Rifle", "12", "All", "3", "3+", "Light", "D3", "1", ["BURST FIRE 6\" (2)"]),
                W("Combat", "Bayonet", "E", "Ground", "2", "5+", "-", "-", "1", [])],
       upgrades=[],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Core (as the Infested Marine); combat role, base size and any upgrades are unknown."]),
-    O(id="stukov", name="Stukov", race="Zerg", tags=["Zerg"], slot="Hero", role="Tactician", unique=True, base_mm=40,
+      notes=["The upgrade side of this card was not photographed. Army Slot Elite is from starcraft-builder.com (earlier assumed Core); combat role and base size are unknown. The builder shows no upgrades."])),
+    builder_cost(O(id="stukov", name="Stukov", race="Zerg", tags=["Zerg"], slot="Hero", role="Tactician", unique=True, base_mm=40,
       stats=dict(speed="7", armour="4+", evade="6+", hp=10, size=2), supply=[("1-1", 1)],
       combat_tags=["Biological", "Infested", "Ground"],
-      abilities=[COMMANDER, SPREAD_INFESTATION,
+      abilities=[COMMANDER,
+                 A("Any", "Plague Warden", "Passive", None,
+                   "Treat the Supply characteristic of any Enemy Unit that has the INFESTATION Status and is Within 6\" as reduced by 1 (to a minimum of 0) for Controlling and Contesting Mission Markers, and completing objectives."),
+                 SPREAD_INFESTATION,
                  A("Movement", "Admiral of the Infested", "Active", "1 BM",
                    "Target an Enemy Unit Within 8\" that has the INFESTATION Status. That Unit counts as Activated in this Phase (set an Activation Marker next to it) and remove the INFESTATION Status from that Unit. You may target any Non-Unique Friendly Unit with the Infested Combat Tag that is Within 8\" of the previously targeted Enemy Unit. Remove the Activation Marker from that targeted Friendly Unit."),
                  A("Assault", "Corrode Armor", "Reaction", "1 BM",
                    "Immediately after this Unit resolves a Ranged Attack against an Enemy Unit, the target Unit gains the DEBUFF Armour (1)."),
+                 A("Assault", "Bio-Kill Switch", "Active", "0 BM",
+                   "Each Enemy Unit with the INFESTATION Status on the Battlefield suffers Damage (2). Immediately after this Special Ability is resolved, Remove the INFESTATION Status from Units that suffered Damage."),
                  DEV_CHARGE(6, "4+")],
       weapons=[W("Assault", "Corrosive Blast", "8", "Ground", "3", "3+", "Light, Armoured", "D3", "1", []),
                W("Combat", "Infested Arm", "E", "Ground", "3", "3+", "Armoured", "D3", "2", [])],
-      upgrades=[A("Any", "Plague Warden", "Passive", None,
-                  "Treat the Supply characteristic of any Enemy Unit that has the INFESTATION Status and is Within 6\" as reduced by 1 (to a minimum of 0) for Controlling and Contesting Mission Markers, and completing objectives."),
-                A("Assault", "Bio-Kill Switch", "Active", "0 BM",
-                  "Each Enemy Unit with the INFESTATION Status on the Battlefield suffers Damage (2). Immediately after this Special Ability is resolved, Remove the INFESTATION Status from Units that suffered Damage.")],
-      notes=[]),
+      upgrades=[],
+      notes=["Plague Warden and Bio-Kill Switch are printed on the upgrade side of the photographed card but are stored as built-in abilities, "
+             "as starcraft-builder.com shows them (no upgrade cost is listed for either) (owner decision, 28 Nov 2026)."])),
     O(id="infested-missile-turret", name="Infested Missile Turret", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot=None, role=None, unique=True,
       summoned=True, base_mm=None,
       stats=dict(speed="-", armour="5+", evade="-", hp=8, size=3), supply=[("1-1", 0)],
@@ -203,10 +220,16 @@ ZERG = [
       notes=["Combat role and base size are not on the photographed side. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
              "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed."]),
 ]
+# Summoned, so it never costs anything; grouped with the other Stukov's Forces entries for the roster's PREVIEW notice.
+for _u in ZERG:
+    if _u["id"] == "infested-missile-turret":
+        _u["cost_source"] = BUILDER_SRC
+        _u["notes"] = [n for n in _u["notes"] if n != NO_COST]
 
 # ---------------------------------------------------------------- CARDS
 T, P_, Z = "Terran", "Protoss", "Zerg"
-SLOT_NOTE = "Only the rules side of this card was photographed: its army slots, Unique marking and faction tags are on the other side and are unknown, so it adds no slots yet."
+SLOT_NOTE = ("Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); "
+             "faction tags are not shown there and are recorded as Zerg only.")
 STUKOVS_CREEP = ("Any", "Stukov's Creep", "Passive",
                  "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield. Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT.")
 CREEP_NOTE = ("Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. "
@@ -228,26 +251,26 @@ CARDS = [
         ("Movement", "Proxy Pylon", "Active", "If there is no Friendly Tal'darim Pylon on the battlefield, set a Friendly Tal'darim Pylon Unit anywhere on the GROUND LEVEL of the battlefield more than 10\" away from any Enemy model. This Round, the Tal'darim Pylon is not eligible to use its Special Abilities (excluding Structure)."),
     ], unique=True, notes=["Both sides photographed (17 Nov 2026): Faction Card, UNIQUE, tags Protoss and Tal'darim, Supply 4x Core, 1x Elite, 1x Hero.",
                            "No PE value is printed on either side (other Faction Cards print one), so this card generates no PE when Exhausted, as printed."]),
-    CARD("stukovs-forces", "Stukov's Forces", "Faction", Z, ["Zerg", "Stukov's Forces"], {}, 1, [
+    CARD("stukovs-forces", "Stukov's Forces", "Faction", Z, ["Zerg", "Stukov's Forces"], {"Core": 4, "Elite": 2, "Hero": 1}, 1, [
         ("Any", "Ashes of the UED", "Passive", "During Army Building, you may include Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags in your army. Those Units gain the Infested Combat Tag. Treat any CP cost for those Units' Special Abilities as BM. These Units cannot gain the BURROWED Status."),
         ("Any", "Infestation", "Passive", "During Army Building, select exactly one Virus Card and add it to their Army List, paying its listed cost (if any)."),
         ("Movement", "Hostile Incubation", "Active", "If there is no Friendly Infested Missile Turret on the battlefield, set a Friendly Infested Missile Turret Unit anywhere on the GROUND LEVEL of the battlefield more than 10\" away from any Enemy model. This Round, the Infested Missile Turret is not eligible to use its Special Abilities (excluding Structure)."),
-    ], unique=True, notes=["Only the rules side of this card was photographed: its army slots are on the other side and are unknown, so it provides no slots yet. Faction tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as printed on every other Faction Card.",
+    ], unique=True, notes=["Only the rules side of this card was photographed. Army slots 4x Core, 2x Elite, 1x Hero and BM 1 are from starcraft-builder.com (28 Nov 2026). Faction tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as printed on every other Faction Card.",
                            "Ashes of the UED is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags (currently Goliath and Siege Tank) may be added. The tracker pays their CP costs with BM cards."]),
     CARD("robotics-support-bay", "Robotics Support Bay", "Tactical", P_, ["Protoss"], {"Elite": 2}, 1, [
         ("Movement", "Master of Robotics", "Active", "The active Mechanical Unit resolves the HEAL (2) effect."),
     ], unique=True, notes=["Both sides photographed (17 Nov 2026): Tactical Card, UNIQUE, tag Protoss, Supply 2x Elite, PE 1."]),
-    CARD("infested-command-center", "Infested Command Center", "Tactical", Z, ["Zerg"], {}, 1, [
+    CARD("infested-command-center", "Infested Command Center", "Tactical", Z, ["Zerg"], {"Elite": 1}, 1, [
         ("Movement", "Parasitic Bio-Toxins", "Reaction", "Immediately after a Friendly Infested Unit ends their action Within 8\" of an Enemy Unit. That Enemy Unit gains the INFESTATION Status, this effect is treated as a DEBUFF."),
         ("Movement", "Scanner Sweep", "Active", "Set a Faction Indicator anywhere on the battlefield. While Enemy Units are Within 6\" of this Faction Indicator, they lose the HIDDEN Status."),
-    ], notes=[SLOT_NOTE]),
-    CARD("infested-barracks", "Infested Barracks", "Tactical", Z, ["Zerg"], {}, 1, [
+    ], unique=True, notes=[SLOT_NOTE]),
+    CARD("infested-barracks", "Infested Barracks", "Tactical", Z, ["Zerg"], {"Core": 1}, 1, [
         ("Movement", "For the Swarm!", "Active", "The active Biological Ground Unit performs a 2\" Move action. This does not count towards its action limit."),
     ], notes=[SLOT_NOTE]),
-    CARD("hive", "Hive", "Tactical", Z, ["Zerg"], {}, 1, [
+    CARD("hive", "Hive", "Tactical", Z, ["Zerg"], {"Core": 1, "Elite": 1}, 1, [
         ("Movement", "Brutal Instinct", "Reaction", "Immediately after an Enemy Unit ends its Activation Within 12\" of a Friendly Ground Unit. That Friendly Unit gains or loses the BURROWED Status."),
         ("Movement", "Creep Spread", "Active", "Set a Creep Tumor token on the battlefield Within 6\" (Line of Sight is not required) of either a Friendly Entry Edge or an existing Friendly Creep Tumor token."),
-    ], notes=[SLOT_NOTE]),
+    ], unique=True, notes=[SLOT_NOTE]),
     CARD("weighted-pustule", "Weighted Pustule", "Virus", Z, ["Zerg"], {}, None, [
         ("Any", "Fetid Touch", "Passive", "While an Enemy Unit has the INFESTATION Status, it cannot resolve the PLACE and set effects and cannot be returned to Reserves."),
         STUKOVS_CREEP,
@@ -267,22 +290,28 @@ for _c in CARDS:
         _c["army_building"] = {"ability": "Ashes of the UED", "include": {"faction_tag": "Terran", "combat_tags": ["Ground", "Mechanical"]},
                                "grants_combat_tag": "Infested", "resource_as": "BM", "cannot_gain": "BURROWED"}
         _c["required_card"] = {"ability": "Infestation", "kind": "Virus"}
+        _c["cost_source"] = BUILDER_SRC  # its slots come from the builder; Faction Cards have no cost
+    if _c["id"] in ("infested-command-center", "infested-barracks", "hive",
+                    "weighted-pustule", "hungering-infestation", "healing-pathogen"):
+        builder_cost(_c)
 
 # PLACEHOLDER costs: 0 Minerals / 0 Gas until a cost table lists these cards. Compositions are an assumption too
 # (the largest model count of each Supply bracket of 1 or more, as most cost-table entries do).
+# Exception: the Stukov's Forces entries (infested-marine, infested-trooper, stukov and the Zerg cards in GAS) carry
+# the costs and compositions shown by starcraft-builder.com on 28 Nov 2026 (owner decision); they stay PREVIEW.
 COSTS = {
     "firebat": {"compositions": [(4, 0, 1), (6, 0, 2)], "upgrades": {"Incinerator Gauntlets": ("-", [0, 0]), "Need a Light?": ("-", [0, 0])}},
     "reaver": {"compositions": [(1, 0, 2)], "upgrades": {"Solarite Scarab": ("-", [0]), "Phasing Scarab": ("-", [0]), "Shuttle": ("-", [0])}},
     "alarak": {"compositions": [(1, 0, 1)], "upgrades": {}},
     "slayer": {"compositions": [(1, 0, 1), (2, 0, 2)], "upgrades": {}},
-    "infested-marine": {"compositions": [(3, 0, 1), (6, 0, 2)], "upgrades": {
-        "Burrow Ambush": ("-", [0, 0]),
-        "Infested Missile Launcher - Acid Blast": ("SPECIALIST, FOR Infested C-14 Rifle", [0, 0]),
-        "Infested Missile Launcher - Scourgeshot": ("SPECIALIST, FOR Infested C-14 Rifle", [0, 0]),
-        "Plagued Munitions": ("-", [0, 0]),
-        "Wild Mutation": ("FOR Infested C-14 Rifle", [0, 0])}},
-    "infested-trooper": {"compositions": [(3, 0, 1)], "upgrades": {}},
-    "stukov": {"compositions": [(1, 0, 1)], "upgrades": {"Plague Warden": ("-", [0]), "Bio-Kill Switch": ("-", [0])}},
+    "infested-marine": {"compositions": [(6, 160, 2)], "upgrades": {
+        "Burrow Ambush": ("-", [20]),
+        "Infested Missile Launcher - Acid Blast": ("SPECIALIST, FOR Infested C-14 Rifle", [20]),
+        "Infested Missile Launcher - Scourgeshot": ("SPECIALIST, FOR Infested C-14 Rifle", [20]),
+        "Plagued Munitions": ("-", [10]),
+        "Wild Mutation": ("FOR Infested C-14 Rifle", [10])}},
+    "infested-trooper": {"compositions": [(3, 210, 1)], "upgrades": {}},
+    "stukov": {"compositions": [(1, 240, 1)], "upgrades": {}},
 }
-GAS = {"robotics-support-bay": 0, "infested-command-center": 0, "infested-barracks": 0, "hive": 0,
-       "weighted-pustule": 0, "hungering-infestation": 0, "healing-pathogen": 0}
+GAS = {"robotics-support-bay": 0, "infested-command-center": 30, "infested-barracks": 30, "hive": 35,
+       "weighted-pustule": 5, "hungering-infestation": 10, "healing-pathogen": 0}

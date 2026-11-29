@@ -264,13 +264,20 @@
       });
     });
 
-    // PREVIEW cards: transcribed before any cost table lists them, so they count as 0 Minerals / 0 Gas
-    var pv = [];
-    if (f && f.provisional) pv.push(f.name);
-    Object.keys(r.tactical || {}).forEach(function (id) { var c = self.cards[id]; if (c && c.provisional && r.tactical[id] && pv.indexOf(c.name) === -1) pv.push(c.name); });
-    if (r.creepId && self.cards[r.creepId] && self.cards[r.creepId].provisional) pv.push(self.cards[r.creepId].name);
-    r.units.forEach(function (e) { var u = self.units[e.unitId]; if (u && u.provisional && pv.indexOf(u.name) === -1) pv.push(u.name); });
+    // PREVIEW cards: transcribed before any Archon cost table lists them. Most count as 0 Minerals / 0 Gas; those with a
+    // cost_source (the Stukov's Forces set) carry unofficial costs from that source.
+    var pv = [], pvc = [], pvSrc = [];
+    function pvAdd(x) {
+      if (!x || !x.provisional) return;
+      if (x.cost_source) { if (pvc.indexOf(x.name) === -1) pvc.push(x.name); if (pvSrc.indexOf(x.cost_source) === -1) pvSrc.push(x.cost_source); }
+      else if (pv.indexOf(x.name) === -1) pv.push(x.name);
+    }
+    pvAdd(f);
+    Object.keys(r.tactical || {}).forEach(function (id) { if (r.tactical[id]) pvAdd(self.cards[id]); });
+    if (r.creepId) pvAdd(self.cards[r.creepId]);
+    r.units.forEach(function (e) { pvAdd(self.units[e.unitId]); });
     if (pv.length) add("warn", "PREVIEW cards with no published cost, counted as 0 Minerals / 0 Gas: " + pv.join(", ") + ". This roster's totals are not final.", "No cost table yet", "units");
+    if (pvc.length) add("warn", "PREVIEW cards using unofficial costs and slots from " + pvSrc.join(", ") + ": " + pvc.join(", ") + ". Archon has not published these; this roster's totals may change.", "Unofficial costs", "units");
 
     // Organized Play submission requirements
     var ms = r.missions || [], ds = r.deployments || [];
