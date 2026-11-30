@@ -1,7 +1,8 @@
 # Cards v1.10.26 (Wave 4), transcribed from the owner's photographs of the printed cards (15 Nov 2026).
 # No card PDF and no Archon cost table exist for these yet, so every entry is provisional=True (the app labels it PREVIEW)
-# and every Mineral / Gas cost below is a 0 placeholder (owner decision, 15 Nov 2026), except the Stukov's Forces entries,
-# which use starcraft-builder.com costs (owner decision, 28 Nov 2026).
+# and every Mineral / Gas cost below was a 0 placeholder (owner decision, 15 Nov 2026). Every entry now uses the costs
+# starcraft-builder.com shows: the Stukov's Forces set since 28 Nov 2026, the rest (Firebat, Reaver, Alarak, Slayer,
+# Tal'darim set, Robotics Support Bay) since 30 Nov 2026 (owner decisions). They stay PREVIEW.
 # Fields that are printed on a card side that was not photographed are left unknown (None / {}) or, where the
 # builder needs a value, filled with a stated assumption recorded in the entry's notes.
 from common import W, A, U
@@ -15,10 +16,17 @@ BUILDER_COST = ("Cost from starcraft-builder.com (checked 28 Nov 2026), which al
                 "not from an Archon cost table.")
 
 
-def builder_cost(x):
-    """Swap the 0-placeholder note for the builder-cost note and record the cost source."""
-    x["notes"] = [n for n in x["notes"] if n != NO_COST] + [BUILDER_COST]
-    x["cost_source"] = BUILDER_SRC
+# The rest of the set (owner decision, 30 Nov 2026), read from the same site's data on 30 Nov 2026.
+BUILDER_SRC_30 = "starcraft-builder.com (30 Nov 2026)"
+BUILDER_COST_30 = ("Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; "
+                   "not from an Archon cost table.")
+
+
+def builder_cost(x, src=BUILDER_SRC, note=BUILDER_COST):
+    """Swap the 0-placeholder note for the builder-cost note and record the cost source.
+    note=None only drops the placeholder (summoned units and Faction Cards, which never cost anything)."""
+    x["notes"] = [n for n in x["notes"] if n != NO_COST] + ([note] if note else [])
+    x["cost_source"] = src
     return x
 
 
@@ -116,7 +124,7 @@ PROTOSS = [
                  DEV_CHARGE(6, "4+")],
       weapons=[W("Combat", "Bane Blades", "E", "Ground", "6", "2+", "Light, Armoured", "D3+1", "1", [])],
       upgrades=[],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero); combat role, base size and any upgrades are unknown."]),
+      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero); combat role and base size are unknown. starcraft-builder.com lists no upgrades."]),
     O(id="slayer", name="Slayer (Stalker)", race="Protoss", tags=["Protoss", "Tal'darim"], slot="Elite", role=None, base_mm=None,
       stats=dict(shield=3, speed="4/8", armour="4+", evade="6+", hp=6, size=3), supply=[("1-1", 1), ("2-2", 2)],
       combat_tags=["Armoured", "Mechanical", "Ground"],
@@ -130,7 +138,7 @@ PROTOSS = [
                W("Combat", "Stomp", "E", "Ground", "2", "5+", "-", "-", "1", [])],
       upgrades=[],
       corrections=["Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker); combat role, base size and any upgrades are unknown."]),
+      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite); combat role and base size are unknown. starcraft-builder.com lists no upgrades."]),
     O(id="taldarim-pylon", name="Tal'darim Pylon", race="Protoss", tags=["Protoss", "Tal'darim"], slot=None, role=None, unique=True, summoned=True, base_mm=None,
       stats=dict(shield=2, speed="-", armour="5+", evade="-", hp=6, size=3), supply=[("1-1", 0)],
       combat_tags=["Armoured", "Ground"],
@@ -143,6 +151,11 @@ PROTOSS = [
       weapons=[W("Assault", "Overcharged Pylon", "8", "All", "3", "3+", "-", "-", "1", ["PIERCE Armoured (2)", "PINPOINT"])],
       upgrades=[], notes=["Combat role and base size are not on the photographed side."]),
 ]
+
+# Costs from starcraft-builder.com (owner decision, 30 Nov 2026). Summoned units never cost anything; they are tagged
+# only so the roster's PREVIEW notice groups them with the rest of the set instead of calling them 0-cost placeholders.
+for _u in TERRAN + PROTOSS:
+    builder_cost(_u, BUILDER_SRC_30, None if _u.get("summoned") else BUILDER_COST_30)
 
 # ---------------------------------------------------------------- ZERG
 Z_BURROW_AMBUSH = A("Movement", "Burrow Ambush", "Passive", None,
@@ -294,16 +307,20 @@ for _c in CARDS:
     if _c["id"] in ("infested-command-center", "infested-barracks", "hive",
                     "weighted-pustule", "hungering-infestation", "healing-pathogen"):
         builder_cost(_c)
+    # 30 Nov 2026: the site's slots, Unique and PE for these match the photographed cards; only the gas is new.
+    if _c["id"] == "robotics-support-bay":
+        builder_cost(_c, BUILDER_SRC_30, BUILDER_COST_30)
+    if _c["id"] == "taldarim":
+        builder_cost(_c, BUILDER_SRC_30, None)  # Faction Cards have no cost
 
-# PLACEHOLDER costs: 0 Minerals / 0 Gas until a cost table lists these cards. Compositions are an assumption too
-# (the largest model count of each Supply bracket of 1 or more, as most cost-table entries do).
-# Exception: the Stukov's Forces entries (infested-marine, infested-trooper, stukov and the Zerg cards in GAS) carry
-# the costs and compositions shown by starcraft-builder.com on 28 Nov 2026 (owner decision); they stay PREVIEW.
+# Costs and compositions shown by starcraft-builder.com (owner decisions): the Stukov's Forces entries (infested-marine,
+# infested-trooper, stukov and the Zerg cards in GAS) on 28 Nov 2026; firebat, reaver, alarak, slayer and
+# robotics-support-bay on 30 Nov 2026. No Archon cost table lists them yet, so they stay PREVIEW.
 COSTS = {
-    "firebat": {"compositions": [(4, 0, 1), (6, 0, 2)], "upgrades": {"Incinerator Gauntlets": ("-", [0, 0]), "Need a Light?": ("-", [0, 0])}},
-    "reaver": {"compositions": [(1, 0, 2)], "upgrades": {"Solarite Scarab": ("-", [0]), "Phasing Scarab": ("-", [0]), "Shuttle": ("-", [0])}},
-    "alarak": {"compositions": [(1, 0, 1)], "upgrades": {}},
-    "slayer": {"compositions": [(1, 0, 1), (2, 0, 2)], "upgrades": {}},
+    "firebat": {"compositions": [(4, 160, 1), (6, 210, 2)], "upgrades": {"Incinerator Gauntlets": ("-", [20, 20]), "Need a Light?": ("-", [20, 20])}},
+    "reaver": {"compositions": [(1, 200, 2)], "upgrades": {"Solarite Scarab": ("-", [20]), "Phasing Scarab": ("-", [20]), "Shuttle": ("-", [20])}},
+    "alarak": {"compositions": [(1, 260, 1)], "upgrades": {}},
+    "slayer": {"compositions": [(1, 180, 1), (2, 280, 2)], "upgrades": {}},
     "infested-marine": {"compositions": [(6, 160, 2)], "upgrades": {
         "Burrow Ambush": ("-", [20]),
         "Infested Missile Launcher - Acid Blast": ("SPECIALIST, FOR Infested C-14 Rifle", [20]),
@@ -313,5 +330,5 @@ COSTS = {
     "infested-trooper": {"compositions": [(3, 210, 1)], "upgrades": {}},
     "stukov": {"compositions": [(1, 240, 1)], "upgrades": {}},
 }
-GAS = {"robotics-support-bay": 0, "infested-command-center": 30, "infested-barracks": 30, "hive": 35,
+GAS = {"robotics-support-bay": 35,"infested-command-center": 30, "infested-barracks": 30, "hive": 35,
        "weighted-pustule": 5, "hungering-infestation": 10, "healing-pathogen": 0}

@@ -17,10 +17,10 @@ Source: Full Rules, Map Layouts (printed pages 115-124), and Part 9.3 Battlefiel
 - Images are the printed maps cropped at 150 dpi (the placed image is larger than the part that shows on the page, so the crop keeps only the visible map). Piece positions are not transcribed as data.
 - The Battlefield Setup order in the app is a short restatement of Part 9.3, not the printed wording. The Terrain Density Guidelines are not in the app (owner chose maps, roll and setup steps only).
 
-## v1.10.26 cards from photographs (2026-11-15, updated 2026-11-17 twice, 2026-11-28) — PREVIEW; Stukov's Forces set priced from starcraft-builder.com
+## v1.10.26 cards from photographs (2026-11-15, updated 2026-11-17 twice, 2026-11-28, 2026-11-30) — PREVIEW; every entry priced from starcraft-builder.com
 Source: the owner's photographs of printed v1.10.26 cards. Archon has published no card sheets and no cost table for these (downloads page checked 15 Nov 2026: cost table still 10.2026). Every entry is `provisional` (shown as PREVIEW) in `cards_1010.py`.
 
-**Owner decision:** usable in the builder at **0 Minerals / 0 Gas** until a cost table lists them; a roster holding any of them gets a warning. Compositions are an assumption (largest model count of each Supply bracket of 1 or more). Exception since 28 Nov 2026: the Stukov's Forces set (below).
+**Owner decision (15 Nov 2026):** usable in the builder at **0 Minerals / 0 Gas** until a cost table lists them; a roster holding any of them gets a warning. Superseded: the Stukov's Forces set has used starcraft-builder.com costs since 28 Nov 2026 and the rest of the set since 30 Nov 2026 (both below), so no entry is at 0 any more. The 0-cost warning is still in the roster check for any future PREVIEW entry without a `cost_source`.
 
 **Added (12 units, 9 cards):** Firebat; Reaver, Scarab, Solarite Scarab, Phasing Scarab (summoned); Alarak; Slayer (Stalker); Tal'darim Pylon (summoned); Infested Marine; Infested Trooper (Infested Marine); Stukov; Infested Missile Turret (summoned). Cards: Tal'darim and Stukov's Forces (Faction), Robotics Support Bay, Infested Command Center, Infested Barracks, Hive (Tactical), Weighted Pustule, Hungering Infestation, Healing Pathogen (Virus).
 
@@ -36,7 +36,7 @@ Source: the owner's photographs of printed v1.10.26 cards. Archon has published 
 - **Robotics Support Bay** (Tactical Card): **UNIQUE**, tag Protoss, **Supply 2x Elite**, PE 1.
 - Every other card in this set matches the earlier transcription. Card art for both cards is now cut from their art faces (`upd1110/art3.py`).
 
-**28 Nov 2026 — Stukov's Forces costs and slots from starcraft-builder.com.** Source: https://www.starcraft-builder.com/en/new-list with the Stukov's Forces Faction Card, every command card and unit opened and read on 28 Nov 2026. That site also marks these PREVIEW and does not say where its figures come from; no Archon cost table lists them yet. **Owner decision (28 Nov 2026):** use its costs, keep the entries PREVIEW. Each changed entry has `cost_source: "starcraft-builder.com (28 Nov 2026)"`, and the roster check now gives a separate warning for these ("unofficial costs and slots") instead of the 0-cost warning. Firebat, the Tal'darim set, Reaver, Alarak and Slayer are unchanged (still 0).
+**28 Nov 2026 — Stukov's Forces costs and slots from starcraft-builder.com.** Source: https://www.starcraft-builder.com/en/new-list with the Stukov's Forces Faction Card, every command card and unit opened and read on 28 Nov 2026. That site also marks these PREVIEW and does not say where its figures come from; no Archon cost table lists them yet. **Owner decision (28 Nov 2026):** use its costs, keep the entries PREVIEW. Each changed entry has `cost_source: "starcraft-builder.com (28 Nov 2026)"`, and the roster check now gives a separate warning for these ("unofficial costs and slots") instead of the 0-cost warning. Firebat, the Tal'darim set, Reaver, Alarak and Slayer were left at 0 until 30 Nov (below).
 - **Stukov's Forces:** slots **4x Core, 2x Elite, 1x Hero**, BM 1.
 - **Tactical:** Infested Command Center 30 gas, 1x Elite, BM 1, **UNIQUE**; Infested Barracks 30 gas, 1x Core, BM 1; Hive 35 gas, 1x Core + 1x Elite, BM 1, **UNIQUE**. Tags still recorded as Zerg only (the site shows none).
 - **Virus:** Healing Pathogen 0 gas, Weighted Pustule 5, Hungering Infestation 10.
@@ -45,6 +45,18 @@ Source: the owner's photographs of printed v1.10.26 cards. Archon has published 
 - **Infested Trooper:** **Army Slot Elite** (earlier assumed Core); 3 models, Supply 1, **210**; no upgrades.
 - Infested Missile Turret: summoned, no cost; tagged with the same `cost_source` so it is grouped in the same roster warning.
 - Cross-check: every stat, weapon, ability and existing cost the site shows for the other units in a Stukov's Forces list (Zerg units, Goliath, Siege Tank, Roachling) matches this dataset. The site also lets Kerrigan and Zagara join Stukov's Forces, which this dataset already allows (both are tagged Zerg only).
+
+**30 Nov 2026 — the rest of the set priced from starcraft-builder.com.** Source: the site's own card data (the Protoss and Terran preview entries in its build `mwyq4gyd`, version 2.29), read on 30 Nov 2026. **Owner decision (30 Nov 2026):** use these costs as for Stukov's Forces; entries stay PREVIEW with `cost_source: "starcraft-builder.com (30 Nov 2026)"`.
+- **Firebat:** 4 models, Supply 1, **160**; 6 models, Supply 2, **210** (the site's compositions match the ones assumed on 15 Nov). Incinerator Gauntlets **20 / 20**, Need a Light? **20 / 20**.
+- **Reaver:** 1 model, Supply 2, **200**. Solarite Scarab **20**, Phasing Scarab **20**, Shuttle **20**.
+- **Alarak:** 1 model, Supply 1, **260**, Hero. The site lists no upgrades.
+- **Slayer (Stalker):** 1 model, Supply 1, **180**; 2 models, Supply 2, **280**, Elite. The site lists no upgrades.
+- **Robotics Support Bay:** **35 gas**. Its 2x Elite, UNIQUE and PE 1 on the site match the photographed card. The site offers it only to Tal'darim; this dataset keeps the printed tag (Protoss), so every Protoss Faction Card can take it.
+- **Tal'darim** (Faction Card): the site's 4x Core, 1x Elite, 1x Hero and no PE per round match the photographed card. No cost (Faction Card).
+- Scarab, Solarite Scarab, Phasing Scarab, Tal'darim Pylon: summoned, no cost (the site also shows 0); tagged with the same `cost_source` so the roster groups them in the unofficial-cost warning.
+- Not taken from the site: combat role and base size for Alarak, Slayer, the Scarabs and the Tal'darim Pylon (not on the photographed sides; the site shows values but they would not come from the printed cards). The site flags its own Reaver, Alarak, Slayer, Tal'darim Pylon, Solarite and Phasing Scarab profiles as having unresolved discrepancies; none of its stat lines was taken.
+- **Not added:** the site also lists a Terran Tactical Card **Barracks (Reactor)** (PREVIEW, 35 gas, 3x Core, UNIQUE, CP 1, abilities Go! Go! Go! and Terran Charge). The site marks it as still missing an official source, card image and ability costs/types, and no photograph of it exists here, so it is not in this dataset.
+- **Whole-catalogue cross-check (30 Nov 2026):** every official unit (45) and card (49) on the site was compared with this dataset: compositions, Supply, Mineral costs, every upgrade cost, army slots, gas costs, slots granted, Unique and resource values all match. The only difference: the site does not mark Faction Cards as Unique (this dataset follows the printed cards). The site's current costs are its 2026-10 set; its only other set (2026-09) holds the pre-10.6 costs.
 
 **Stukov's Forces (Faction Card, BM 1):**
 - **Ashes of the UED** is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags may be added (currently Goliath and Siege Tank). The roster check notes for each that it gains the Infested Combat Tag, its CP costs count as BM and it cannot gain the BURROWED Status. The battle tracker already pays every cost with the army's own resource cards, so these costs are paid with BM cards; the cards themselves still print "CP". Stored on the card as `army_building`.
@@ -55,7 +67,7 @@ Source: the owner's photographs of printed v1.10.26 cards. Archon has published 
 **Virus Cards — assumption:** Weighted Pustule, Hungering Infestation and Healing Pathogen were photographed on their rules side only, which does not print the card type. They are recorded as **Virus Cards** (not Creep Cards) because Stukov's Forces requires a Virus Card and no other card fits, and their rules (Stukov's Creep, INFESTATION effects) belong to that faction. As Virus Cards they are offered only to Stukov's Forces; other Zerg factions no longer see them as Creep options.
 
 **Not photographed, so unknown or assumed:**
-- Upgrade sides of Alarak, Slayer and Infested Trooper: army slot assumed for Alarak (Hero) and Slayer (Elite); Infested Trooper's Elite is from starcraft-builder.com. Role, base and any upgrades unknown.
+- Upgrade sides of Alarak, Slayer and Infested Trooper: army slot assumed for Alarak (Hero) and Slayer (Elite), and starcraft-builder.com lists the same; Infested Trooper's Elite is from starcraft-builder.com. Role and base unknown; the site lists no upgrades for any of the three.
 - Slot side of Stukov's Forces, Infested Command Center, Infested Barracks, Hive: not photographed; slots and Unique now from starcraft-builder.com, faction tags still unknown (recorded as Zerg only).
 - Card type, tags and Unique of the three Virus Cards (see above).
 - Role and base of the summoned units; the Scarab's Combat Tags line (cut off; taken from the other two Scarabs).

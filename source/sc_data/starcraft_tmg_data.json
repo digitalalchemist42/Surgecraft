@@ -2074,8 +2074,8 @@
      "cost": "1 CP",
      "text": "Set a Fire Wall token Within 4\" in an unoccupied space. If a Unit's Leading Model's path of travel passes through this token, or if any model in a Unit ends either a Move, Deploy, Run, Charge, Disengage, or Close Ranks action, or is Set Within 1\" of this token, remove the Fire Wall token from the battlefield before executing that move. If you do, that Unit suffers HITS 5 (1). If that Unit performed a Charge action, it cannot resolve the IMPACT effect.",
      "cost_by_composition": [
-      0,
-      0
+      20,
+      20
      ]
     },
     {
@@ -2086,26 +2086,27 @@
      "cost": null,
      "text": "When this Unit makes a Close Combat Attack with its Flame Strike, you may choose 1 model in this Unit to attack using a Flamer Template (FT) instead of rolling its regular Rate of Attack (RoA).",
      "cost_by_composition": [
-      0,
-      0
+      20,
+      20
      ]
     }
    ],
    "corrections": [],
    "notes": [
     "Stimpack is worded as printed on this card ('This unit ... gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)').",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": [
     {
      "models": 4,
-     "minerals": 0,
+     "minerals": 160,
      "supply": 1
     },
     {
      "models": 6,
-     "minerals": 0,
+     "minerals": 210,
      "supply": 2
     }
    ]
@@ -3870,7 +3871,7 @@
      "cost": "0 PE",
      "text": "Once per Game. Resolve the SUMMON (Solarite Scarab) effect. Then, the Solarite Scarab may immediately perform a Move action.",
      "cost_by_composition": [
-      0
+      20
      ]
     },
     {
@@ -3881,7 +3882,7 @@
      "cost": "0 PE",
      "text": "Once per Game. Resolve the SUMMON (Phasing Scarab) effect. Then, the Phasing Scarab may immediately perform a Move action.",
      "cost_by_composition": [
-      0
+      20
      ]
     },
     {
@@ -3892,7 +3893,7 @@
      "cost": "0 PE",
      "text": "Once per Game. This ability can be used while this Unit is in Reserves. Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, the controlling player may Deploy this Unit base-to-base contact with this Faction Indicator. This Unit's Activation ends.",
      "cost_by_composition": [
-      0
+      20
      ]
     }
    ],
@@ -3900,13 +3901,14 @@
     "Large printed 'Impassible Terrain'; corrected to Impassable Terrain."
    ],
    "notes": [
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": [
     {
      "models": 1,
-     "minerals": 0,
+     "minerals": 200,
      "supply": 2
     }
    ]
@@ -4002,10 +4004,10 @@
    ],
    "notes": [
     "Combat role and base size are not on the photographed side.",
-    "The Combat Tags line is cut off in the photograph; Psionic, Ground taken from the Solarite and Phasing Scarab cards.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "The Combat Tags line is cut off in the photograph; Psionic, Ground taken from the Solarite and Phasing Scarab cards."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": []
   },
   {
@@ -4099,10 +4101,10 @@
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
    "notes": [
-    "Combat role and base size are not on the photographed side.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Combat role and base size are not on the photographed side."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": []
   },
   {
@@ -4196,10 +4198,10 @@
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
    "notes": [
-    "Combat role and base size are not on the photographed side.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Combat role and base size are not on the photographed side."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": []
   },
   {
@@ -4313,14 +4315,15 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero); combat role, base size and any upgrades are unknown.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero); combat role and base size are unknown. starcraft-builder.com lists no upgrades.",
+    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": [
     {
      "models": 1,
-     "minerals": 0,
+     "minerals": 260,
      "supply": 1
     }
    ]
@@ -4434,19 +4437,20 @@
     "Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."
    ],
    "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker); combat role, base size and any upgrades are unknown.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite); combat role and base size are unknown. starcraft-builder.com lists no upgrades.",
+    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": [
     {
      "models": 1,
-     "minerals": 0,
+     "minerals": 180,
      "supply": 1
     },
     {
      "models": 2,
-     "minerals": 0,
+     "minerals": 280,
      "supply": 2
     }
    ]
@@ -4541,10 +4545,10 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "Combat role and base size are not on the photographed side.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Combat role and base size are not on the photographed side."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": []
   },
   {
@@ -9140,6 +9144,7 @@
     "No PE value is printed on either side (other Faction Cards print one), so this card generates no PE when Exhausted, as printed."
    ],
    "provisional": true,
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "gas_cost": 0
   },
   {
@@ -9236,10 +9241,11 @@
    "corrections": [],
    "notes": [
     "Both sides photographed (17 Nov 2026): Tactical Card, UNIQUE, tag Protoss, Supply 2x Elite, PE 1.",
-    "No cost is published for this card yet; it counts as 0 until a cost table lists it."
+    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
-   "gas_cost": 0
+   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "gas_cost": 35
   },
   {
    "id": "infested-command-center",
