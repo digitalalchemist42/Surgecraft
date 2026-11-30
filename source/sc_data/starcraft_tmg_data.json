@@ -3921,9 +3921,9 @@
     "Protoss"
    ],
    "army_slot": null,
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 50,
    "unique": false,
    "summoned": true,
    "card_version": "v1.10.26",
@@ -4003,7 +4003,7 @@
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
    "notes": [
-    "Combat role and base size are not on the photographed side.",
+    "Combat role and base size are not on the photographed side; Damage Dealer and 50 mm are from starcraft-builder.com (30 Nov 2026, owner decision).",
     "The Combat Tags line is cut off in the photograph; Psionic, Ground taken from the Solarite and Phasing Scarab cards."
    ],
    "provisional": true,
@@ -4018,9 +4018,9 @@
     "Protoss"
    ],
    "army_slot": null,
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 50,
    "unique": false,
    "summoned": true,
    "card_version": "v1.10.26",
@@ -4101,7 +4101,7 @@
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
    "notes": [
-    "Combat role and base size are not on the photographed side."
+    "Combat role and base size are not on the photographed side; Damage Dealer and 50 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."
    ],
    "provisional": true,
    "cost_source": "starcraft-builder.com (30 Nov 2026)",
@@ -4115,9 +4115,9 @@
     "Protoss"
    ],
    "army_slot": null,
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 32,
    "unique": false,
    "summoned": true,
    "card_version": "v1.10.26",
@@ -4198,7 +4198,7 @@
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
    "notes": [
-    "Combat role and base size are not on the photographed side."
+    "Combat role and base size are not on the photographed side; Damage Dealer and 32 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."
    ],
    "provisional": true,
    "cost_source": "starcraft-builder.com (30 Nov 2026)",
@@ -4212,9 +4212,9 @@
     "Protoss"
    ],
    "army_slot": "Hero",
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 40,
    "unique": true,
    "summoned": false,
    "card_version": "v1.10.26",
@@ -4315,7 +4315,7 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero); combat role and base size are unknown. starcraft-builder.com lists no upgrades.",
+    "The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero). Combat role Damage Dealer and base 40 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades.",
     "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
@@ -4337,9 +4337,9 @@
     "Tal'darim"
    ],
    "army_slot": "Elite",
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 80,
    "unique": false,
    "summoned": false,
    "card_version": "v1.10.26",
@@ -4437,7 +4437,7 @@
     "Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."
    ],
    "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite); combat role and base size are unknown. starcraft-builder.com lists no upgrades.",
+    "The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite). Combat role Damage Dealer and base 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades.",
     "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
@@ -4464,9 +4464,9 @@
     "Tal'darim"
    ],
    "army_slot": null,
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 80,
    "unique": true,
    "summoned": true,
    "card_version": "v1.10.26",
@@ -4545,7 +4545,7 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "Combat role and base size are not on the photographed side."
+    "Combat role and base size are not on the photographed side; Damage Dealer and 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."
    ],
    "provisional": true,
    "cost_source": "starcraft-builder.com (30 Nov 2026)",
@@ -6995,9 +6995,9 @@
     "Stukov's Forces"
    ],
    "army_slot": "Elite",
-   "combat_role": null,
+   "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 40,
    "unique": false,
    "summoned": false,
    "card_version": "v1.10.26",
@@ -7111,7 +7111,7 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "The upgrade side of this card was not photographed. Army Slot Elite is from starcraft-builder.com (earlier assumed Core); combat role and base size are unknown. The builder shows no upgrades.",
+    "The upgrade side of this card was not photographed. Army Slot Elite, combat role Damage Dealer and base 40 mm are from starcraft-builder.com (earlier assumed Core; role and base 30 Nov 2026, owner decision). The builder shows no upgrades.",
     "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
    ],
    "provisional": true,
@@ -7360,7 +7360,7 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "Combat role and base size are not on the photographed side. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
+    "Combat role and base size are not on the photographed side, and starcraft-builder.com does not list them either. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
     "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed."
    ],
    "provisional": true,

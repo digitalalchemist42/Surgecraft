@@ -124,6 +124,8 @@ console.log("\n" + C.rosterText(r));
   const sl2 = C.newEntry("slayer"); sl2.models = 2;
   eq("Alarak 260; Slayer 1 = 180, 2 = 280 (Supply 2)", [C.entryCost(C.newEntry("alarak")).total, C.entryCost(C.newEntry("slayer")).total, C.entryCost(sl2).total, C.entryCost(sl2).supply], [260, 180, 280, 2]);
   eq("Robotics Support Bay 35 gas", C.cards["robotics-support-bay"].gas_cost, 35);
+  eq("combat role and base from starcraft-builder.com (30 Nov 2026)", ["alarak","slayer","taldarim-pylon","scarab","solarite-scarab","phasing-scarab","infested-trooper"].map(id => [C.units[id].combat_role, C.units[id].base_mm]),
+     [["Damage Dealer", 40], ["Damage Dealer", 80], ["Damage Dealer", 80], ["Damage Dealer", 50], ["Damage Dealer", 50], ["Damage Dealer", 32], ["Damage Dealer", 40]]);
   eq("every v1.10.26 PREVIEW entry records where its cost comes from", data.units.concat(data.cards).filter(x => x.provisional && !x.cost_source).map(x => x.id), []);
   eq("Reaver as printed", [C.units["reaver"].stats.shield, C.units["reaver"].stats.size, C.units["reaver"].army_slot, C.units["reaver"].base_mm], [6, 4, "Elite", 150]);
   const td = C.newRoster(); td.race = "Protoss"; td.factionId = "taldarim";

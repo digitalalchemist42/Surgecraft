@@ -71,8 +71,8 @@ TERRAN = [
 ]
 
 # ---------------------------------------------------------------- PROTOSS
-def SCARAB(id, name, speed, weapon, tags_seen=True):
-    return O(id=id, name=name, race="Protoss", tags=["Protoss"], slot=None, role=None, summoned=True, base_mm=None,
+def SCARAB(id, name, speed, weapon, base_mm, tags_seen=True):
+    return O(id=id, name=name, race="Protoss", tags=["Protoss"], slot=None, role="Damage Dealer", summoned=True, base_mm=base_mm,
              stats=dict(shield=1, speed=speed, armour="6+", evade="3+", hp=2, size=1), supply=[("1-1", 0)],
              combat_tags=["Psionic", "Ground"],
              abilities=[TIMED_LIFE,
@@ -83,7 +83,7 @@ def SCARAB(id, name, speed, weapon, tags_seen=True):
                           "Immediately after this Unit completes a successful Charge, it performs a Close Combat Attack against one of the targets of that Charge. Immediately after this Close Combat Attack is resolved, remove this Unit from the battlefield.")],
              weapons=[weapon], upgrades=[],
              corrections=["Nimble printed 'againts Attacks'; corrected to 'against'."],
-             notes=["Combat role and base size are not on the photographed side."] +
+             notes=[f"Combat role and base size are not on the photographed side; Damage Dealer and {base_mm} mm are from starcraft-builder.com (30 Nov 2026, owner decision)."] +
                    ([] if tags_seen else ["The Combat Tags line is cut off in the photograph; Psionic, Ground taken from the Solarite and Phasing Scarab cards."]))
 
 
@@ -104,10 +104,10 @@ PROTOSS = [
                 A("Movement", "Shuttle", "Active", "0 PE",
                   "Once per Game. This ability can be used while this Unit is in Reserves. Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, the controlling player may Deploy this Unit base-to-base contact with this Faction Indicator. This Unit's Activation ends.")],
       corrections=["Large printed 'Impassible Terrain'; corrected to Impassable Terrain."]),
-    SCARAB("scarab", "Scarab", "3", W("Combat", "Scarab Detonation", "E", "Ground", "12", "2+", "-", "-", "1", ["CRITICAL HIT (2)"]), tags_seen=False),
-    SCARAB("solarite-scarab", "Solarite Scarab", "5", W("Combat", "Solarite Blast", "E", "Ground", "5", "2+", "-", "-", "2", ["CRITICAL HIT (2)", "INSTANT"])),
-    SCARAB("phasing-scarab", "Phasing Scarab", "3", W("Combat", "Phase Blast", "E", "Ground", "6", "2+", "Armoured", "D3", "1", ["CRITICAL HIT (2)", "PIERCE Armoured (2)"])),
-    O(id="alarak", name="Alarak", race="Protoss", tags=["Protoss"], slot="Hero", role=None, unique=True, base_mm=None,
+    SCARAB("scarab", "Scarab", "3", W("Combat", "Scarab Detonation", "E", "Ground", "12", "2+", "-", "-", "1", ["CRITICAL HIT (2)"]), 50, tags_seen=False),
+    SCARAB("solarite-scarab", "Solarite Scarab", "5", W("Combat", "Solarite Blast", "E", "Ground", "5", "2+", "-", "-", "2", ["CRITICAL HIT (2)", "INSTANT"]), 50),
+    SCARAB("phasing-scarab", "Phasing Scarab", "3", W("Combat", "Phase Blast", "E", "Ground", "6", "2+", "Armoured", "D3", "1", ["CRITICAL HIT (2)", "PIERCE Armoured (2)"]), 32),
+    O(id="alarak", name="Alarak", race="Protoss", tags=["Protoss"], slot="Hero", role="Damage Dealer", unique=True, base_mm=40,
       stats=dict(shield=3, speed="7", armour="4+", evade="5+", hp=6, size=2), supply=[("1-1", 1)],
       combat_tags=["Biological", "Psionic", "Ground"],
       abilities=[A("Any", "Sacrifice", "Reaction", "1 PE",
@@ -124,8 +124,8 @@ PROTOSS = [
                  DEV_CHARGE(6, "4+")],
       weapons=[W("Combat", "Bane Blades", "E", "Ground", "6", "2+", "Light, Armoured", "D3+1", "1", [])],
       upgrades=[],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero); combat role and base size are unknown. starcraft-builder.com lists no upgrades."]),
-    O(id="slayer", name="Slayer (Stalker)", race="Protoss", tags=["Protoss", "Tal'darim"], slot="Elite", role=None, base_mm=None,
+      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero). Combat role Damage Dealer and base 40 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades."]),
+    O(id="slayer", name="Slayer (Stalker)", race="Protoss", tags=["Protoss", "Tal'darim"], slot="Elite", role="Damage Dealer", base_mm=80,
       stats=dict(shield=3, speed="4/8", armour="4+", evade="6+", hp=6, size=3), supply=[("1-1", 1), ("2-2", 2)],
       combat_tags=["Armoured", "Mechanical", "Ground"],
       abilities=[SQUADRON,
@@ -138,8 +138,8 @@ PROTOSS = [
                W("Combat", "Stomp", "E", "Ground", "2", "5+", "-", "-", "1", [])],
       upgrades=[],
       corrections=["Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite); combat role and base size are unknown. starcraft-builder.com lists no upgrades."]),
-    O(id="taldarim-pylon", name="Tal'darim Pylon", race="Protoss", tags=["Protoss", "Tal'darim"], slot=None, role=None, unique=True, summoned=True, base_mm=None,
+      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite). Combat role Damage Dealer and base 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades."]),
+    O(id="taldarim-pylon", name="Tal'darim Pylon", race="Protoss", tags=["Protoss", "Tal'darim"], slot=None, role="Damage Dealer", unique=True, summoned=True, base_mm=80,
       stats=dict(shield=2, speed="-", armour="5+", evade="-", hp=6, size=3), supply=[("1-1", 0)],
       combat_tags=["Armoured", "Ground"],
       abilities=[A("Any", "Bloodshard Monument", "Passive", None,
@@ -149,7 +149,7 @@ PROTOSS = [
                  STRUCTURE,
                  A("Assault", "Overwatch", "Reaction", "1 PE", "When an Enemy Unit ends its Activation Within 8\". This Unit immediately performs a Ranged Attack against that Enemy Unit.")],
       weapons=[W("Assault", "Overcharged Pylon", "8", "All", "3", "3+", "-", "-", "1", ["PIERCE Armoured (2)", "PINPOINT"])],
-      upgrades=[], notes=["Combat role and base size are not on the photographed side."]),
+      upgrades=[], notes=["Combat role and base size are not on the photographed side; Damage Dealer and 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."]),
 ]
 
 # Costs from starcraft-builder.com (owner decision, 30 Nov 2026). Summoned units never cost anything; they are tagged
@@ -190,14 +190,14 @@ ZERG = [
       corrections=["Plagued Munitions printed 'NON-LETHAL Damage (1)'; shown as NON-LETHAL DAMAGE (1)."],
       notes=["Wild Mutation is a Close Combat weapon printed 'FOR Infested C-14 Rifle' (a ranged weapon). Reproduced as printed.",
              "starcraft-builder.com offers one composition only: 6 models, Supply 2, 160 Minerals."])),
-    builder_cost(O(id="infested-trooper", name="Infested Trooper (Infested Marine)", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot="Elite", role=None, base_mm=None,
+    builder_cost(O(id="infested-trooper", name="Infested Trooper (Infested Marine)", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot="Elite", role="Damage Dealer", base_mm=40,
       stats=dict(speed="3/6", armour="4+", evade="6+", hp=4, size=2), supply=[("1-1", 0), ("2-3", 1)],
       combat_tags=["Biological", "Infested", "Light", "Ground"],
       abilities=[LIVE_FOR_THE_SWARM, DETONATION(2), Z_BURROW_AMBUSH, SPREAD_INFESTATION, PLAGUED_MUNITIONS, DEV_CHARGE(2, "4+")],
       weapons=[W("Assault", "Infested C-14 Rifle", "12", "All", "3", "3+", "Light", "D3", "1", ["BURST FIRE 6\" (2)"]),
                W("Combat", "Bayonet", "E", "Ground", "2", "5+", "-", "-", "1", [])],
       upgrades=[],
-      notes=["The upgrade side of this card was not photographed. Army Slot Elite is from starcraft-builder.com (earlier assumed Core); combat role and base size are unknown. The builder shows no upgrades."])),
+      notes=["The upgrade side of this card was not photographed. Army Slot Elite, combat role Damage Dealer and base 40 mm are from starcraft-builder.com (earlier assumed Core; role and base 30 Nov 2026, owner decision). The builder shows no upgrades."])),
     builder_cost(O(id="stukov", name="Stukov", race="Zerg", tags=["Zerg"], slot="Hero", role="Tactician", unique=True, base_mm=40,
       stats=dict(speed="7", armour="4+", evade="6+", hp=10, size=2), supply=[("1-1", 1)],
       combat_tags=["Biological", "Infested", "Ground"],
@@ -230,7 +230,7 @@ ZERG = [
                    "When an Enemy Flying Unit ends its Activation Within 14\". This Unit immediately performs a Ranged Attack against that Enemy Unit.")],
       weapons=[W("Assault", "Firefly Missiles", "14", "Flying", "8", "4+", "Light, Armoured", "D3", "1", ["ANTI-EVADE (1)"])],
       upgrades=[],
-      notes=["Combat role and base size are not on the photographed side. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
+      notes=["Combat role and base size are not on the photographed side, and starcraft-builder.com does not list them either. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
              "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed."]),
 ]
 # Summoned, so it never costs anything; grouped with the other Stukov's Forces entries for the roster's PREVIEW notice.
