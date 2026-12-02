@@ -12,6 +12,8 @@ document.addEventListener("click", function(ev){
   if(a.indexOf("v-")===0){ vClick(a, v); return; }
   if(a==="cards"){ openCardRef(); return; }
   if(a==="terrain"){ openTerrain(); return; }
+  if(a==="rules"){ openRules(); return; }
+  if(a.indexOf("rl-")===0){ rlClick(a, v, t); return; }
   if(a.indexOf("d-")===0){ dClick(a, v); return; }
   if(a.indexOf("tr-")===0){ trClick(a, v); return; }
   if(a.indexOf("cr-")===0){ crClick(a, v); return; }
@@ -103,6 +105,7 @@ var inputTimer = null, baseTimer = null;
 document.addEventListener("input", function(ev){
   var t = ev.target, r = S.cur;
   if(t.id==="kw-q"){ filterKw(t.value); return; }
+  if(t.id==="rl-q"){ rlInput(t.value); return; }
   if(t.id==="cr-q"){ CR.q = t.value; CR.open = {}; renderCrList(); return; }
   if(!r) return;
   if(t.id==="f-name"){ r.name = t.value; commit({quiet:true}); }

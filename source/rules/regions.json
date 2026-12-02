@@ -1,0 +1,13 @@
+{
+ "50": [[40,50,580,700,"t:los-core"]],
+ "51": [[40,60,580,700,"t:cover-decision"]],
+ "52": [[40,50,580,360,"t:cover-flying"],[40,420,580,700,"t:blocking-elevation"]],
+ "54": [[265,420,592,556,"t:phases"]],
+ "70": [[40,60,580,650,"t:marker-control"]],
+ "71": [[30,60,560,520,"t:marker-eligibility"]],
+ "73": [[95,312,340,455,"t:scales"]],
+ "75": [[250,30,595,770,"f:army-example"],[20,490,262,770,"f:army-example-slots"]],
+ "80": [[50,465,590,760,"t:ability-summary"]],
+ "81": [[30,55,560,320,"t:ability-summary-2"]],
+ "94": [[40,55,590,400,"t:templates"]]
+}

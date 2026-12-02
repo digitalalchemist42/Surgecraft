@@ -23,7 +23,8 @@
     card: function (id) { return "img/cards/" + id + ".webp"; },
     race: function (r) { return "img/race/" + String(r).toLowerCase() + ".webp"; },
     deploy: function (id, side) { return "img/deploy/" + id + "-" + side + ".webp"; },
-    terrain: function (id) { return "img/terrain/" + id + ".webp"; }
+    terrain: function (id) { return "img/terrain/" + id + ".webp"; },
+    rules: function (id) { return "img/rules/" + id + ".webp"; }
   };
   var identity = function (p) { return p; };
 

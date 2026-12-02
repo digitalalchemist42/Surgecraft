@@ -18,8 +18,8 @@ function closeModal(){ $("modal-root").innerHTML = ""; if(BS){ BS.modal = null; 
    Keywords printed in card text become tappable wherever card text is shown in the app;
    exported files are left as plain text. */
 var KW = window.Keywords || null;
-var KW_SCOPE = ".sc-card, .u-desc, .sc-mission, .kw-body";
-var KW_SKIP = ".sc-abn, .sc-wn, .sc-for, .sc-uptag, .sc-pill, .sc-title, .sc-phtab, .sc-upband, h1, h2, h3, h4, button, summary, textarea, input, select, script, style";
+var KW_SCOPE = ".sc-card, .u-desc, .sc-mission, .kw-body, .rl-body";
+var KW_SKIP = ".sc-abn, .sc-wn, .sc-for, .sc-uptag, .sc-pill, .sc-title, .sc-phtab, .sc-upband, h1, h2, h3, h4, h5, th, figcaption, .rl-res, button, summary, textarea, input, select, script, style";
 function kwBodyHTML(k){
   var h = "", list = false;
   k.body.forEach(function(b){

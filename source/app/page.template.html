@@ -343,6 +343,86 @@ button.kw:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .tr-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tr-roll{font-size:13.5px}
 .tr-roll b{font-family:var(--display);font-size:16px}
+.rref{gap:10px}
+.rl-tools{position:sticky;top:0;z-index:3;background:var(--panel);padding:8px 0;margin:-8px 0 0;box-shadow:0 -40px 0 var(--panel)}
+.rl-tocbtn{display:none}
+.rl-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.rl-toc{position:sticky;top:42px;max-height:calc(100vh - 90px);overflow:auto;display:flex;flex-direction:column;gap:2px;font-size:13px;border-right:1px solid var(--line-2);padding-right:10px}
+.rl-toc button{background:none;border:0;text-align:left;padding:5px 6px;border-radius:6px;color:var(--ink-2);width:100%;font:inherit;line-height:1.3}
+.rl-toc button:hover{background:var(--panel-2);color:var(--ink)}
+.rl-tl{font-weight:600}
+.rl-tp.on>.rl-tl{color:var(--ink);background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.rl-ts{display:flex;flex-direction:column;padding:2px 0 6px 10px}
+.rl-ts button{font-size:12.5px;padding:3px 6px}
+.rl-n{font-variant-numeric:tabular-nums;color:var(--ink-3);font-weight:600}
+.rl-body{font-size:14px;line-height:1.55;max-width:760px;min-width:0}
+.rl-body p{margin:0 0 9px}
+.rl-body ul{margin:0 0 9px;padding-left:20px}
+.rl-body ul ul{margin:3px 0 4px;list-style:circle}
+.rl-body li{margin:3px 0}
+.rl-body li::marker{color:var(--accent)}
+.rl-pt{font-size:22px;text-transform:uppercase;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);scroll-margin-top:60px}
+.rl-s{text-transform:uppercase;letter-spacing:.02em;margin:22px 0 8px;scroll-margin-top:60px;font-size:17px}
+h4.rl-s{font-size:15px;margin-top:16px}
+.rl-pg{font-family:var(--body);font-weight:400;font-size:11.5px;color:var(--ink-3);text-transform:none;letter-spacing:0;margin-left:4px}
+.rl-h{font-family:var(--display);font-stretch:87.5%;font-size:14.5px;letter-spacing:.03em;margin:14px 0 6px;color:var(--ink)}
+.rl-ol{padding-left:4px}
+.rl-g{border-top:1px solid var(--line-2);padding-top:8px;margin-top:10px;scroll-margin-top:60px}
+.rl-term{font-size:15px;margin:0 0 5px;letter-spacing:.02em}
+.rl-ref{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;cursor:pointer}
+.rl-note{border-left:3px solid var(--accent);background:var(--panel-2);padding:7px 11px;margin:6px 0 12px;font-size:13px;font-style:italic;border-radius:0 var(--r) var(--r) 0}
+.rl-note b{font-style:normal}
+.rl-nl{display:block;font-style:normal;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);margin-bottom:2px}
+.rl-tip{border-left-color:var(--ok)}
+.rl-designer{border-left-color:var(--zerg,#7a3fa0)}
+.rl-chg{border-left-color:var(--warn);background:var(--warn-soft);font-style:normal}
+aside.rl-chg{font-style:normal}
+.rl-fig{margin:10px 0 14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.rl-fig img{height:auto;border-radius:6px;background:var(--panel-2);max-width:100%}
+.rl-fig figcaption{font-size:12.5px;color:var(--ink-2);max-width:620px}
+.rl-table{margin:10px 0 16px}
+.rl-tt{font-family:var(--display);font-stretch:87.5%;font-weight:700;font-size:14.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.rl-tw{overflow-x:auto;margin-bottom:8px}
+.rl-tb{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.4;font-style:normal}
+.rl-tb th,.rl-tb td{border:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}
+.rl-tb thead th{background:linear-gradient(100deg,var(--hdr),var(--hdr-2));color:var(--hdr-ink);font-family:var(--display);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.rl-tb tbody th{font-weight:600}
+.rl-tb tbody tr:nth-child(even) td{background:var(--panel-2)}
+.rl-tb .rl-grp th{background:var(--accent-soft);color:var(--ink);font-family:var(--display);font-stretch:87.5%;text-transform:uppercase;letter-spacing:.04em}
+.rl-tb.sm td,.rl-tb.sm th{padding:4px 7px}
+.rl-tb.sm tbody th{text-align:left}
+.rl-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rl-gas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rl-foot{font-size:12.5px;color:var(--ink-2)}
+.rl-res{font-weight:700}
+.rl-ok{color:var(--ok)}.rl-no,.rl-red{color:var(--err)}.rl-chk{color:var(--warn)}.rl-dot,.rl-blue{color:var(--accent)}.rl-dash{color:var(--ink)}
+.rl-cq{display:block;color:var(--warn);font-size:12px;margin-top:4px}
+.rl-sm{display:block;font-weight:400;color:var(--ink-3)}
+span.rl-chg{white-space:nowrap;padding:0 4px;border-radius:4px;background:var(--warn-soft)}
+span.rl-chg s{color:var(--ink-3);font-size:.9em}
+.rl-race{font-size:16px;text-transform:uppercase;margin:18px 0 6px}
+.rl-unit,.rl-army{border:1px solid var(--line-2);border-radius:var(--r);padding:8px 10px;margin-bottom:10px}
+.rl-un{font-family:var(--display);font-stretch:87.5%;font-weight:700;font-size:15px;text-transform:uppercase;margin-bottom:6px}
+.rl-pn{display:flex;justify-content:space-between;gap:10px;margin:22px 0 4px;border-top:1px solid var(--line-2);padding-top:12px;flex-wrap:wrap}
+.rl-hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rl-hits button{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);padding:8px 10px;font:inherit;color:var(--ink)}
+.rl-hits button:hover{border-color:var(--accent)}
+.rl-hits span{font-size:12.5px;color:var(--ink-2)}
+.rl-hits mark{background:var(--warn-soft);color:var(--ink);padding:0 1px}
+.rl-count,.rl-none{color:var(--ink-2);font-size:13px}
+.rl-flash{animation:rlflash 2.2s ease-out}
+@keyframes rlflash{0%,40%{background:var(--warn-soft);box-shadow:0 0 0 4px var(--warn-soft)}100%{background:transparent;box-shadow:none}}
+@media (max-width:820px){
+  .rl-tocbtn{display:inline-flex}
+  .rl-wrap{grid-template-columns:minmax(0,1fr)}
+  .rl-toc{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line-2);padding:0 0 10px}
+  .rl-wrap.toc-open .rl-toc{display:flex}
+  .rl-wrap.toc-open .rl-body{display:none}
+  .rl-toc button{padding:8px 6px}
+  .rl-body{font-size:14.5px}
+  .rl-tb{font-size:12px}
+  .rl-tb th,.rl-tb td{padding:5px 5px}
+}
 .tr-fig{margin:0;display:flex;flex-direction:column;gap:8px;align-items:center}
 .tr-fig img{display:block;width:100%;max-width:600px;height:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--panel-2)}
 .tr-fig.sq img{max-width:600px}
@@ -748,6 +828,7 @@ textarea.input{min-height:74px;font-family:ui-monospace,Menlo,monospace;font-siz
   <div class="savestate" id="savestate" aria-live="polite"></div>
   <button class="kwbtn" data-a="cards" title="Card reference" aria-label="Card reference"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="1.8" width="8" height="10.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.6 4.4l-.9.3a1.2 1.2 0 0 0-.8 1.5l2.4 7.6a1.2 1.2 0 0 0 1.5.8l4.4-1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="ml">Cards</span></button>
   <button class="kwbtn" data-a="kw-all" title="Keyword reference" aria-label="Keyword reference"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.6c1.9-.5 3.8-.3 5.5.8v10.2c-1.7-1.1-3.6-1.3-5.5-.8zM13.5 2.6c-1.9-.5-3.8-.3-5.5.8v10.2c1.7-1.1 3.6-1.3 5.5-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="ml">Keywords</span></button>
+  <button class="kwbtn" data-a="rules" title="Full rules" aria-label="Full rules"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8h7l2 2v10.4h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.6 6h4.8M5.6 8.6h4.8M5.6 11.2h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="ml">Rules</span></button>
   <button class="kwbtn" data-a="terrain" title="Terrain setup" aria-label="Terrain setup"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.2" width="12.4" height="11.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.4 5v3.2h2.4M11.6 11V7.8H9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ml">Terrain</span></button>
   <div class="modes" role="group" aria-label="Color mode" id="modes">
     <button data-a="mode" data-v="auto" aria-pressed="true" title="Match your device"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg><span class="ml">Auto</span></button>
@@ -760,6 +841,7 @@ textarea.input{min-height:74px;font-family:ui-monospace,Menlo,monospace;font-siz
 <div id="modal-root"></div>
 
 <script id="sc-data" type="application/json">__DATA_JSON__</script>
+<script id="sc-rules" type="application/json">__RULES_JSON__</script>
 <script>
 /*__CORE__*/
 </script>
