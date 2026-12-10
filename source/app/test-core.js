@@ -110,27 +110,30 @@ console.log("\n" + C.rosterText(r));
   const zs = C.newRoster(); zs.race = "Zerg"; zs.factionId = "zagaras-swarm"; eq("Zagara's Swarm requires a Creep Card", C.requiresCreep(zs), true);
   eq("Templar Archives 40 gas, 2 Support, Unique", [C.cards["templar-archives"].gas_cost, C.cards["templar-archives"].slots.Support, C.cards["templar-archives"].unique], [40, 2, true]);
   eq("Vanadium Plating 25 gas", C.cards["vanadium-plating"].gas_cost, 25);
-  eq("only the v1.10.26 photographed cards are PREVIEW", data.units.concat(data.cards).filter(x => x.provisional).map(x => x.card_version).filter(v => v !== "v1.10.26"), []);
-  eq("v1.10.26 preview set", data.units.concat(data.cards).filter(x => x.provisional).length, 21);
-  // starcraft-builder.com costs for the rest of the v1.10.26 set (30 Nov 2026): still PREVIEW, no longer 0
-  const fb = C.newEntry("firebat"); eq("Firebat preview: 4 models, Supply 1, 160 Minerals", [fb.models, C.entryCost(fb).supply, C.entryCost(fb).total], [4, 1, 160]);
+  // v1.10.26 cards: official December 2026 card sheets and the 24.11.2026 cost table (PREVIEW until 10 Dec 2026)
+  eq("no PREVIEW entries and no unofficial cost sources left", data.units.concat(data.cards).filter(x => x.provisional || x.cost_source).map(x => x.id), []);
+  eq("v1.10.26 set: 12 units, 10 cards", [data.units.filter(x => x.card_version === "v1.10.26").length, data.cards.filter(x => x.card_version === "v1.10.26").length], [12, 10]);
+  const fb = C.newEntry("firebat"); eq("Firebat: 4 models, Supply 1, 160 Minerals", [fb.models, C.entryCost(fb).supply, C.entryCost(fb).total], [4, 1, 160]);
   const fb6 = C.newEntry("firebat"); fb6.models = 6; fb6.upgrades.push("Incinerator Gauntlets", "Need a Light?");
   eq("Firebat 6 models with both upgrades: Supply 2, 210 + 20 + 20", [C.entryCost(fb6).supply, C.entryCost(fb6).total], [2, 250]);
   const pr = C.newRoster(); pr.race = "Terran"; pr.factionId = "terran-armed-forces"; pr.units.push(fb);
   const prv = C.validate(pr);
-  eq("a roster with the Firebat gets the unofficial-cost warning, not the 0-cost one", [prv.some(v => v.level === "warn" && /unofficial costs/.test(v.msg) && /Firebat/.test(v.msg)), prv.some(v => /counted as 0 Minerals/.test(v.msg))], [true, false]);
+  eq("a roster with the Firebat gets no PREVIEW warning", prv.some(v => /unofficial costs|counted as 0 Minerals|PREVIEW/.test(v.msg)), false);
+  eq("Barracks (Reactor): Terran Tactical, 35 gas, 3 Core, Unique, CP 1", [C.cards["barracks-reactor"].kind, C.cards["barracks-reactor"].gas_cost, C.cards["barracks-reactor"].slots, C.cards["barracks-reactor"].unique, C.cards["barracks-reactor"].resource], ["Tactical", 35, {Core: 3}, true, {type: "CP", value: 1}]);
+  const core0 = C.slots(pr).available.Core; pr.tactical["barracks-reactor"] = 1;
+  eq("Barracks (Reactor) adds 3 Core and is offered to Terran", [C.slots(pr).available.Core - core0, C.eligibleTactical(pr).some(c => c.id === "barracks-reactor")], [3, true]);
+  delete pr.tactical["barracks-reactor"];
   const rv = C.newEntry("reaver"); rv.upgrades.push("Solarite Scarab", "Shuttle");
   eq("Reaver 200, Solarite Scarab 20, Shuttle 20", C.entryCost(rv).total, 240);
   const sl2 = C.newEntry("slayer"); sl2.models = 2;
   eq("Alarak 260; Slayer 1 = 180, 2 = 280 (Supply 2)", [C.entryCost(C.newEntry("alarak")).total, C.entryCost(C.newEntry("slayer")).total, C.entryCost(sl2).total, C.entryCost(sl2).supply], [260, 180, 280, 2]);
   eq("Robotics Support Bay 35 gas", C.cards["robotics-support-bay"].gas_cost, 35);
-  eq("combat role and base from starcraft-builder.com (30 Nov 2026)", ["alarak","slayer","taldarim-pylon","scarab","solarite-scarab","phasing-scarab","infested-trooper"].map(id => [C.units[id].combat_role, C.units[id].base_mm]),
-     [["Damage Dealer", 40], ["Damage Dealer", 80], ["Damage Dealer", 80], ["Damage Dealer", 50], ["Damage Dealer", 50], ["Damage Dealer", 32], ["Damage Dealer", 40]]);
-  eq("every v1.10.26 PREVIEW entry records where its cost comes from", data.units.concat(data.cards).filter(x => x.provisional && !x.cost_source).map(x => x.id), []);
+  eq("combat role and base as printed (December 2026 sheets)", ["alarak","slayer","taldarim-pylon","scarab","solarite-scarab","phasing-scarab","infested-trooper","infested-missile-turret"].map(id => [C.units[id].combat_role, C.units[id].base_mm]),
+     [["Damage Dealer", 40], ["Damage Dealer", 80], ["Tactician", 80], ["Damage Dealer", 50], ["Damage Dealer", 50], ["Damage Dealer", 50], ["Damage Dealer", 40], ["Tactician", 80]]);
   eq("Reaver as printed", [C.units["reaver"].stats.shield, C.units["reaver"].stats.size, C.units["reaver"].army_slot, C.units["reaver"].base_mm], [6, 4, "Elite", 150]);
   const td = C.newRoster(); td.race = "Protoss"; td.factionId = "taldarim";
   eq("Slayer is Tal'darim only", [C.eligibleUnits(td).some(u => u.id === "slayer"), C.eligibleUnits(kh).some(u => u.id === "slayer")], [true, false]);
-  // Stukov's Forces (v1.10.26, PREVIEW): Virus Card instead of Creep Card; Ashes of the UED brings Terran Ground Mechanical units
+  // Stukov's Forces (v1.10.26): Virus Card instead of Creep Card; Ashes of the UED brings Terran Ground Mechanical units
   const sf = C.newRoster(); sf.race = "Zerg"; sf.factionId = "stukovs-forces";
   eq("Stukov's Forces asks for a Virus Card (Infestation)", C.requiredCard(sf), {kind: "Virus", ability: "Infestation"});
   eq("Stukov's Forces Virus Card options", C.eligibleCreep(sf).map(c => c.id).sort(), ["healing-pathogen","hungering-infestation","weighted-pustule"]);
@@ -148,7 +151,7 @@ console.log("\n" + C.rosterText(r));
   const gv = C.validate(sf);
   eq("a Goliath in Stukov's Forces is legal by tags and gets the Infested note", [gv.some(v => v.level === "error" && /Goliath.*has tags/.test(v.msg)), gv.some(v => v.level === "info" && /Goliath.*Ashes of the UED.*Infested.*BM.*BURROWED/.test(v.msg))], [false, true]);
   eq("the Infested Missile Turret is summonable by Stukov's Forces", require("./battle-core.js").summonable(C, sf).some(u => u.id === "infested-missile-turret"), true);
-  // Stukov's Forces costs and slots from starcraft-builder.com (28 Nov 2026): still PREVIEW, but no longer 0
+  // Stukov's Forces costs and slots (24.11.2026 table, December 2026 sheets)
   const sk = C.newRoster(); sk.race = "Zerg"; sk.factionId = "stukovs-forces";
   eq("Stukov's Forces gives 4 Core, 2 Elite, 1 Hero", [C.slots(sk).available.Core, C.slots(sk).available.Elite, C.slots(sk).available.Hero, C.slots(sk).available.Support], [4, 2, 1, 0]);
   eq("Stukov 240, Infested Trooper 210 (Elite)", [C.entryCost(C.newEntry("stukov")).total, C.entryCost(C.newEntry("infested-trooper")).total, C.units["infested-trooper"].army_slot], [240, 210, "Elite"]);
@@ -158,11 +161,14 @@ console.log("\n" + C.rosterText(r));
   eq("Stukov's Forces cards: gas, slots, Unique", ["infested-command-center","infested-barracks","hive"].map(id => [C.cards[id].gas_cost, C.cards[id].slots, C.cards[id].unique]),
      [[30, {Elite: 1}, true], [30, {Core: 1}, false], [35, {Core: 1, Elite: 1}, true]]);
   eq("Virus Card gas: Healing Pathogen 0, Weighted Pustule 5, Hungering Infestation 10", ["healing-pathogen","weighted-pustule","hungering-infestation"].map(id => C.cards[id].gas_cost), [0, 5, 10]);
+  eq("Virus Cards printed Unique, tags Zerg and Stukov's Forces", ["healing-pathogen","weighted-pustule","hungering-infestation"].map(id => [C.cards[id].unique, C.cards[id].faction_tags]), [[true, ["Zerg", "Stukov's Forces"]], [true, ["Zerg", "Stukov's Forces"]], [true, ["Zerg", "Stukov's Forces"]]]);
+  eq("Infested Command Center: Stukov's Forces only (printed tag)", [C.eligibleTactical(sk).some(c => c.id === "infested-command-center"), C.eligibleTactical(zs).some(c => c.id === "infested-command-center"), C.cards["infested-command-center"].faction_tags], [true, false, ["Zerg", "Stukov's Forces"]]);
+  eq("Wild Mutation costs 0 (24.11.2026)", C.units["infested-marine"].upgrades.find(u => u.name === "Wild Mutation").cost_by_composition, [0]);
   sk.creepId = "hungering-infestation"; sk.tactical["hive"] = 1; sk.units.push(C.newEntry("stukov"), C.newEntry("infested-trooper"), C.newEntry("infested-marine"));
   const skt = C.totals(sk), skv = C.validate(sk);
   eq("Stukov's Forces roster totals", [skt.minerals, skt.gas, skt.supply], [610, 45, 4]);
   eq("Stukov's Forces roster: no slot errors", skv.filter(v => v.level === "error" && /slot/i.test(v.msg)).map(v => v.msg), []);
-  eq("unofficial-cost PREVIEW warning names the source, and no 0-cost warning", [skv.some(v => v.level === "warn" && /unofficial costs and slots from starcraft-builder\.com/.test(v.msg) && /Stukov/.test(v.msg) && /Hive/.test(v.msg)), skv.some(v => /counted as 0 Minerals/.test(v.msg))], [true, false]);
+  eq("Stukov's Forces roster: no PREVIEW warning", skv.some(v => /unofficial costs|counted as 0 Minerals/.test(v.msg)), false);
   // Tal'darim and Robotics Support Bay: slot sides photographed 17 Nov 2026
   const tdr = C.newRoster(); tdr.race = "Protoss"; tdr.factionId = "taldarim";
   eq("Tal'darim gives 4 Core, 1 Elite, 1 Hero", [C.slots(tdr).available.Core, C.slots(tdr).available.Elite, C.slots(tdr).available.Hero, C.slots(tdr).available.Support], [4, 1, 1, 0]);
@@ -172,8 +178,8 @@ console.log("\n" + C.rosterText(r));
   eq("a Tal'darim roster with Alarak and a Slayer has no slot or tag errors", C.validate(tdr).filter(v => v.level === "error" && /slots|has tags/.test(v.msg)).map(v => v.msg), []);
   const tdt = C.totals(tdr), tdv = C.validate(tdr);
   eq("Tal'darim roster totals: Alarak 260 + Slayer 180, Robotics Support Bay 35 gas", [tdt.minerals, tdt.gas], [440, 35]);
-  eq("Tal'darim roster: one unofficial-cost warning naming the set, no 0-cost warning", [tdv.some(v => v.level === "warn" && /unofficial costs and slots from starcraft-builder\.com \(30 Nov 2026\)/.test(v.msg) && /Tal'darim/.test(v.msg) && /Alarak/.test(v.msg) && /Robotics Support Bay/.test(v.msg)), tdv.some(v => /counted as 0 Minerals/.test(v.msg))], [true, false]);
-  const im = C.newEntry("infested-marine"); eq("Infested Marine: one composition, 6 models, Supply 2, 160 (starcraft-builder.com)", [C.units["infested-marine"].compositions.length, im.models, C.entryCost(im).supply, C.entryCost(im).total], [1, 6, 2, 160]);
+  eq("Tal'darim roster: no PREVIEW warning", tdv.some(v => /unofficial costs|counted as 0 Minerals/.test(v.msg)), false);
+  const im = C.newEntry("infested-marine"); eq("Infested Marine: one composition, 6 models, Supply 2, 160", [C.units["infested-marine"].compositions.length, im.models, C.entryCost(im).supply, C.entryCost(im).total], [1, 6, 2, 160]);
   eq("new units carry card version, role and base", [C.units["tassadar"].card_version, C.units["defiler"].combat_role, C.units["zagara"].base_mm], ["v1.09.26", "Lifesaver", 100]);
   eq("Holo Decoy combat tags as printed", C.units["holo-decoy"].combat_tags, ["Psionic", "Ground"]);
   eq("Zagara's Broodmother kept as a built-in ability (no table price)", [C.units["zagara"].abilities.some(a => a.name === "Broodmother"), C.units["zagara"].upgrades.length], [true, 0]);

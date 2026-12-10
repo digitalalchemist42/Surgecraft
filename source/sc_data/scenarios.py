@@ -1,5 +1,5 @@
 # Mission and Deployment (Scenario) Cards. Mission cards: Terran Units 1.pdf pp.11-13 (identical copies in the Protoss and Zerg PDFs)
-# plus Artefact Hunt from Protoss Units 2.pdf p.5 and Fire in the Sky from the v1.09.26 update PDFs. Each physical card has a Standard Engagement side and a Skirmish Level side.
+# plus Artefact Hunt from Protoss Units 2.pdf p.5, Fire in the Sky from the v1.09.26 update PDFs and Media Blitz from the December 2026 card sheets. Each physical card has a Standard Engagement side and a Skirmish Level side.
 # Deployment cards: Terran Units 1.pdf pp.13-14 and Protoss Units 2.pdf p.4.
 
 ENEMY_SUPPLY = "Score VPs equal to Enemy Supply destroyed this Round."
@@ -43,6 +43,16 @@ SABOTAGE_SCORING = [ENEMY_SUPPLY, "FROM THE START OF THE SECOND ROUND:",
 SABOTAGE_ADD = ["ASSAULT PHASE: If an Unengaged Unit is Within 3\" of a Controlled Mission Marker, this unit may perform Sabotage Action instead of a standard action.",
                 "Sabotage Action: Decrease or Increase that Mission Marker's Sabotage Level by 1 (to a minimum of 1 or maximum of 3)."]
 
+# Media Blitz (cards v1.10.26, December 2026 card sheets). "Gain 1 VPs" in the Round 4 & 5 block is printed that way;
+# shown as "1 VP" like every other count of one.
+BLITZ_SCORING = [ENEMY_SUPPLY, "END OF ROUND 2 & 3:",
+                 "Gain 1 VP for each Controlled Mission Marker that is associated with your colour.",
+                 "Gain 2 VPs for each Controlled Mission Marker that is associated with Opponent colour.",
+                 "Gain 3 VPs for each Controlled Mission Marker that is Neutral.",
+                 "END OF ROUND 4 & 5:",
+                 "Gain 1 VP for each Controlled Mission Marker that is associated with Opponent colour.",
+                 "Gain 2 VPs for each Controlled Mission Marker that is Neutral."]
+
 MISSIONS = [
     {"id": "supply-drop", "name": "Supply Drop",
      "standard": side(6, 2, 5, 12,
@@ -73,6 +83,10 @@ MISSIONS = [
      "source": "Terran Update 3 p.9, Protoss Update 2 p.5, Zerg Update 3 p.6 (cards v1.09.26)",
      "standard": side(5, 3, 5, 10, SABOTAGE_PARAMS, SABOTAGE_SCORING, SABOTAGE_ADD),
      "skirmish": side(3, 2, 5, 8, SABOTAGE_PARAMS, SABOTAGE_SCORING, SABOTAGE_ADD)},
+    {"id": "media-blitz", "name": "Media Blitz",
+     "source": "Protoss Faction 4 p.13 and Zerg P2P W4 card sheets p.7 (December 2026, cards v1.10.26)",
+     "standard": side(6, 2, 5, 10, ALL_ACTIVE, BLITZ_SCORING),
+     "skirmish": side(3, 1, 5, 8, ALL_ACTIVE, BLITZ_SCORING)},
 ]
 
 # Each physical Deployment Card: Standard side (54"x36") and Skirmish side (36"x36").
@@ -86,6 +100,9 @@ DEPLOYMENTS = [
      "source": "Protoss Units 2.pdf p.4"},
     {"id": "one-bridge-too-close", "standard": "One Bridge Too Close", "skirmish": "Power Lines",
      "source": "Terran Update 3 p.8, Protoss Update 2 p.4, Zerg Update 3 p.6 (cards v1.09.26)"},
+    {"id": "the-long-march-for-aiur", "standard": "The Long March for Aiur", "skirmish": "Blood Bath",
+     "source": "Protoss Faction 4 p.12 and Zerg P2P W4 card sheets p.7 (December 2026 sheets; the card prints v1.09.26)",
+     "notes": ["The Standard side also prints \"Created by Dark Swarm\" under the name."]},
 ]
 for d in DEPLOYMENTS:
     d["battlefield"] = {"standard": "54x36", "skirmish": "36x36"}

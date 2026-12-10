@@ -1,39 +1,16 @@
-# Cards v1.10.26 (Wave 4), transcribed from the owner's photographs of the printed cards (15 Nov 2026).
-# No card PDF and no Archon cost table exist for these yet, so every entry is provisional=True (the app labels it PREVIEW)
-# and every Mineral / Gas cost below was a 0 placeholder (owner decision, 15 Nov 2026). Every entry now uses the costs
-# starcraft-builder.com shows: the Stukov's Forces set since 28 Nov 2026, the rest (Firebat, Reaver, Alarak, Slayer,
-# Tal'darim set, Robotics Support Bay) since 30 Nov 2026 (owner decisions). They stay PREVIEW.
-# Fields that are printed on a card side that was not photographed are left unknown (None / {}) or, where the
-# builder needs a value, filled with a stated assumption recorded in the entry's notes.
+# Cards v1.10.26 (Wave 4). Official card sheets dated December 2026, v.1.0 (Protoss Faction 4, Zerg P2P W4 and Terran
+# P2P W4 card sheets) and the Units and Upgrade Points table dated 24.11.2026. Transcribed first from the owner's
+# photographs of the printed cards (15-17 Nov 2026, PREVIEW with costs from starcraft-builder.com), then checked against
+# the card sheets on 10 Dec 2026: every stat line, Supply bracket and weapon row read from the rendered pages, every
+# ability compared word for word with the PDF text layer. The PREVIEW marking and the unofficial costs are gone
+# (owner decision, 10 Dec 2026: the Archon files supersede starcraft-builder.com).
 from common import W, A, U
 
 V = "v1.10.26"
-NO_COST = "No cost is published for this card yet; it counts as 0 until a cost table lists it."
-# Stukov's Forces entries carry the costs shown by starcraft-builder.com (owner decision, 28 Nov 2026). That site also marks
-# them PREVIEW and does not say where the figures come from, so they stay provisional until an Archon cost table lists them.
-BUILDER_SRC = "starcraft-builder.com (28 Nov 2026)"
-BUILDER_COST = ("Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; "
-                "not from an Archon cost table.")
-
-
-# The rest of the set (owner decision, 30 Nov 2026), read from the same site's data on 30 Nov 2026.
-BUILDER_SRC_30 = "starcraft-builder.com (30 Nov 2026)"
-BUILDER_COST_30 = ("Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; "
-                   "not from an Archon cost table.")
-
-
-def builder_cost(x, src=BUILDER_SRC, note=BUILDER_COST):
-    """Swap the 0-placeholder note for the builder-cost note and record the cost source.
-    note=None only drops the placeholder (summoned units and Faction Cards, which never cost anything)."""
-    x["notes"] = [n for n in x["notes"] if n != NO_COST] + ([note] if note else [])
-    x["cost_source"] = src
-    return x
 
 
 def O(**kw):
     kw.setdefault("card_version", V)
-    kw["provisional"] = True
-    kw["notes"] = list(kw.get("notes") or []) + [NO_COST]
     return U(**kw)
 
 
@@ -58,7 +35,7 @@ TERRAN = [
       stats=dict(speed="4/7", armour="5+", evade="6+", hp=3, size=2), supply=[("1-2", 0), ("3-4", 1), ("5-6", 2)],
       combat_tags=["Armoured", "Biological", "Ground"],
       abilities=[A("Movement", "Stimpack", "Active", "1 CP",
-                   "This unit suffers NON-LETHAL DAMAGE (2). This unit gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)."),
+                   "This Unit suffers NON-LETHAL DAMAGE (2). This Unit gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)."),
                  A("Assault", "Fire It Up", "Passive", None,
                    "When this Unit makes a Ranged Attack with its Perdition Flamethrower, you may choose 1 model in this Unit to attack using a Flamer Template (FT) instead of rolling its regular Rate of Attack (RoA). If this Unit's Current Supply Value is 2, you may choose up to 2 models to attack using Flamer Templates instead.")],
       weapons=[W("Assault", "Perdition Flamethrower", "8", "Ground", "2", "3+", "Light", "D3", "1", ["ANTI-EVADE (1)", "INSTANT"]),
@@ -67,12 +44,12 @@ TERRAN = [
                   "Set a Fire Wall token Within 4\" in an unoccupied space. If a Unit's Leading Model's path of travel passes through this token, or if any model in a Unit ends either a Move, Deploy, Run, Charge, Disengage, or Close Ranks action, or is Set Within 1\" of this token, remove the Fire Wall token from the battlefield before executing that move. If you do, that Unit suffers HITS 5 (1). If that Unit performed a Charge action, it cannot resolve the IMPACT effect."),
                 A("Combat", "Need a Light?", "Passive", None,
                   "When this Unit makes a Close Combat Attack with its Flame Strike, you may choose 1 model in this Unit to attack using a Flamer Template (FT) instead of rolling its regular Rate of Attack (RoA).")],
-      notes=["Stimpack is worded as printed on this card ('This unit ... gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)')."]),
+      notes=["Stimpack is worded as printed ('This Unit gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)')."]),
 ]
 
 # ---------------------------------------------------------------- PROTOSS
-def SCARAB(id, name, speed, weapon, base_mm, tags_seen=True):
-    return O(id=id, name=name, race="Protoss", tags=["Protoss"], slot=None, role="Damage Dealer", summoned=True, base_mm=base_mm,
+def SCARAB(id, name, speed, weapon):
+    return O(id=id, name=name, race="Protoss", tags=["Protoss"], slot=None, role="Damage Dealer", summoned=True, base_mm=50,
              stats=dict(shield=1, speed=speed, armour="6+", evade="3+", hp=2, size=1), supply=[("1-1", 0)],
              combat_tags=["Psionic", "Ground"],
              abilities=[TIMED_LIFE,
@@ -82,9 +59,7 @@ def SCARAB(id, name, speed, weapon, base_mm, tags_seen=True):
                         A("Assault", "Explosive Charge", "Passive", None,
                           "Immediately after this Unit completes a successful Charge, it performs a Close Combat Attack against one of the targets of that Charge. Immediately after this Close Combat Attack is resolved, remove this Unit from the battlefield.")],
              weapons=[weapon], upgrades=[],
-             corrections=["Nimble printed 'againts Attacks'; corrected to 'against'."],
-             notes=[f"Combat role and base size are not on the photographed side; Damage Dealer and {base_mm} mm are from starcraft-builder.com (30 Nov 2026, owner decision)."] +
-                   ([] if tags_seen else ["The Combat Tags line is cut off in the photograph; Psionic, Ground taken from the Solarite and Phasing Scarab cards."]))
+             corrections=["Nimble printed 'againts Attacks'; corrected to 'against'."])
 
 
 PROTOSS = [
@@ -104,9 +79,9 @@ PROTOSS = [
                 A("Movement", "Shuttle", "Active", "0 PE",
                   "Once per Game. This ability can be used while this Unit is in Reserves. Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, the controlling player may Deploy this Unit base-to-base contact with this Faction Indicator. This Unit's Activation ends.")],
       corrections=["Large printed 'Impassible Terrain'; corrected to Impassable Terrain."]),
-    SCARAB("scarab", "Scarab", "3", W("Combat", "Scarab Detonation", "E", "Ground", "12", "2+", "-", "-", "1", ["CRITICAL HIT (2)"]), 50, tags_seen=False),
-    SCARAB("solarite-scarab", "Solarite Scarab", "5", W("Combat", "Solarite Blast", "E", "Ground", "5", "2+", "-", "-", "2", ["CRITICAL HIT (2)", "INSTANT"]), 50),
-    SCARAB("phasing-scarab", "Phasing Scarab", "3", W("Combat", "Phase Blast", "E", "Ground", "6", "2+", "Armoured", "D3", "1", ["CRITICAL HIT (2)", "PIERCE Armoured (2)"]), 32),
+    SCARAB("scarab", "Scarab", "3", W("Combat", "Scarab Detonation", "E", "Ground", "12", "2+", "-", "-", "1", ["CRITICAL HIT (2)"])),
+    SCARAB("solarite-scarab", "Solarite Scarab", "5", W("Combat", "Solarite Blast", "E", "Ground", "5", "2+", "-", "-", "2", ["CRITICAL HIT (2)", "INSTANT"])),
+    SCARAB("phasing-scarab", "Phasing Scarab", "3", W("Combat", "Phase Blast", "E", "Ground", "6", "2+", "Armoured", "D3", "1", ["CRITICAL HIT (2)", "PIERCE Armoured (2)"])),
     O(id="alarak", name="Alarak", race="Protoss", tags=["Protoss"], slot="Hero", role="Damage Dealer", unique=True, base_mm=40,
       stats=dict(shield=3, speed="7", armour="4+", evade="5+", hp=6, size=2), supply=[("1-1", 1)],
       combat_tags=["Biological", "Psionic", "Ground"],
@@ -123,8 +98,7 @@ PROTOSS = [
                    "Target another Friendly Biological Unit Within 8\". The targeted Friendly Unit suffers 2 Damage. Then target an Enemy Unit Within 8\" of this Unit. The targeted Enemy Unit suffers HITS 4 (1) (when Empowered, HITS 6 (1))."),
                  DEV_CHARGE(6, "4+")],
       weapons=[W("Combat", "Bane Blades", "E", "Ground", "6", "2+", "Light, Armoured", "D3+1", "1", [])],
-      upgrades=[],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero). Combat role Damage Dealer and base 40 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades."]),
+      upgrades=[]),
     O(id="slayer", name="Slayer (Stalker)", race="Protoss", tags=["Protoss", "Tal'darim"], slot="Elite", role="Damage Dealer", base_mm=80,
       stats=dict(shield=3, speed="4/8", armour="4+", evade="6+", hp=6, size=3), supply=[("1-1", 1), ("2-2", 2)],
       combat_tags=["Armoured", "Mechanical", "Ground"],
@@ -137,9 +111,8 @@ PROTOSS = [
       weapons=[W("Assault", "Particle Disruptors", "12", "All", "4", "3+", "Armoured", "D3", "2", []),
                W("Combat", "Stomp", "E", "Ground", "2", "5+", "-", "-", "1", [])],
       upgrades=[],
-      corrections=["Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."],
-      notes=["The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite). Combat role Damage Dealer and base 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades."]),
-    O(id="taldarim-pylon", name="Tal'darim Pylon", race="Protoss", tags=["Protoss", "Tal'darim"], slot=None, role="Damage Dealer", unique=True, summoned=True, base_mm=80,
+      corrections=["Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."]),
+    O(id="taldarim-pylon", name="Tal'darim Pylon", race="Protoss", tags=["Protoss", "Tal'darim"], slot=None, role="Tactician", unique=True, summoned=True, base_mm=80,
       stats=dict(shield=2, speed="-", armour="5+", evade="-", hp=6, size=3), supply=[("1-1", 0)],
       combat_tags=["Armoured", "Ground"],
       abilities=[A("Any", "Bloodshard Monument", "Passive", None,
@@ -149,13 +122,8 @@ PROTOSS = [
                  STRUCTURE,
                  A("Assault", "Overwatch", "Reaction", "1 PE", "When an Enemy Unit ends its Activation Within 8\". This Unit immediately performs a Ranged Attack against that Enemy Unit.")],
       weapons=[W("Assault", "Overcharged Pylon", "8", "All", "3", "3+", "-", "-", "1", ["PIERCE Armoured (2)", "PINPOINT"])],
-      upgrades=[], notes=["Combat role and base size are not on the photographed side; Damage Dealer and 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."]),
+      upgrades=[]),
 ]
-
-# Costs from starcraft-builder.com (owner decision, 30 Nov 2026). Summoned units never cost anything; they are tagged
-# only so the roster's PREVIEW notice groups them with the rest of the set instead of calling them 0-cost placeholders.
-for _u in TERRAN + PROTOSS:
-    builder_cost(_u, BUILDER_SRC_30, None if _u.get("summoned") else BUILDER_COST_30)
 
 # ---------------------------------------------------------------- ZERG
 Z_BURROW_AMBUSH = A("Movement", "Burrow Ambush", "Passive", None,
@@ -174,7 +142,7 @@ def DETONATION(n):
 
 
 ZERG = [
-    builder_cost(O(id="infested-marine", name="Infested Marine", race="Zerg", tags=["Zerg"], slot="Core", role="Damage Dealer", base_mm=40,
+    O(id="infested-marine", name="Infested Marine", race="Zerg", tags=["Zerg"], slot="Core", role="Damage Dealer", base_mm=40,
       stats=dict(speed="3/6", armour="4+", evade="6+", hp=2, size=2), supply=[("1-3", 1), ("4-6", 2)],
       combat_tags=["Biological", "Infested", "Light", "Ground"],
       abilities=[LIVE_FOR_THE_SWARM, DETONATION(1), DEV_CHARGE(2, "4+")],
@@ -189,16 +157,15 @@ ZERG = [
                 W("Combat", "Wild Mutation", "E", "Ground", "2", "3+", "Armoured", "D3+1", "1", [], replaces="Infested C-14 Rifle")],
       corrections=["Plagued Munitions printed 'NON-LETHAL Damage (1)'; shown as NON-LETHAL DAMAGE (1)."],
       notes=["Wild Mutation is a Close Combat weapon printed 'FOR Infested C-14 Rifle' (a ranged weapon). Reproduced as printed.",
-             "starcraft-builder.com offers one composition only: 6 models, Supply 2, 160 Minerals."])),
-    builder_cost(O(id="infested-trooper", name="Infested Trooper (Infested Marine)", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot="Elite", role="Damage Dealer", base_mm=40,
+             "The cost table lists one composition only: 6 models, Supply 2, 160 Minerals (the card's Supply Profile also prints 1-3 models)."]),
+    O(id="infested-trooper", name="Infested Trooper (Infested Marine)", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot="Elite", role="Damage Dealer", base_mm=40,
       stats=dict(speed="3/6", armour="4+", evade="6+", hp=4, size=2), supply=[("1-1", 0), ("2-3", 1)],
       combat_tags=["Biological", "Infested", "Light", "Ground"],
       abilities=[LIVE_FOR_THE_SWARM, DETONATION(2), Z_BURROW_AMBUSH, SPREAD_INFESTATION, PLAGUED_MUNITIONS, DEV_CHARGE(2, "4+")],
       weapons=[W("Assault", "Infested C-14 Rifle", "12", "All", "3", "3+", "Light", "D3", "1", ["BURST FIRE 6\" (2)"]),
                W("Combat", "Bayonet", "E", "Ground", "2", "5+", "-", "-", "1", [])],
-      upgrades=[],
-      notes=["The upgrade side of this card was not photographed. Army Slot Elite, combat role Damage Dealer and base 40 mm are from starcraft-builder.com (earlier assumed Core; role and base 30 Nov 2026, owner decision). The builder shows no upgrades."])),
-    builder_cost(O(id="stukov", name="Stukov", race="Zerg", tags=["Zerg"], slot="Hero", role="Tactician", unique=True, base_mm=40,
+      upgrades=[]),
+    O(id="stukov", name="Stukov", race="Zerg", tags=["Zerg"], slot="Hero", role="Tactician", unique=True, base_mm=40,
       stats=dict(speed="7", armour="4+", evade="6+", hp=10, size=2), supply=[("1-1", 1)],
       combat_tags=["Biological", "Infested", "Ground"],
       abilities=[COMMANDER,
@@ -215,10 +182,10 @@ ZERG = [
       weapons=[W("Assault", "Corrosive Blast", "8", "Ground", "3", "3+", "Light, Armoured", "D3", "1", []),
                W("Combat", "Infested Arm", "E", "Ground", "3", "3+", "Armoured", "D3", "2", [])],
       upgrades=[],
-      notes=["Plague Warden and Bio-Kill Switch are printed on the upgrade side of the photographed card but are stored as built-in abilities, "
-             "as starcraft-builder.com shows them (no upgrade cost is listed for either) (owner decision, 28 Nov 2026)."])),
-    O(id="infested-missile-turret", name="Infested Missile Turret", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot=None, role=None, unique=True,
-      summoned=True, base_mm=None,
+      notes=["Plague Warden and Bio-Kill Switch are printed on the card's UPGRADE side, but the cost table (24.11.2026) lists no upgrades for Stukov. "
+             "Stored as built-in abilities, always available at no cost, as for Zagara's Broodmother (owner decision, 10 Dec 2026)."]),
+    O(id="infested-missile-turret", name="Infested Missile Turret", race="Zerg", tags=["Zerg", "Stukov's Forces"], slot=None, role="Tactician", unique=True,
+      summoned=True, base_mm=80,
       stats=dict(speed="-", armour="5+", evade="-", hp=8, size=3), supply=[("1-1", 0)],
       combat_tags=["Armoured", "Biological", "Infested", "Ground"],
       abilities=[A("Any", "Detection", "Passive", None, "While Enemy Units are Within 8\" of this Unit, they lose the HIDDEN Status."),
@@ -230,24 +197,15 @@ ZERG = [
                    "When an Enemy Flying Unit ends its Activation Within 14\". This Unit immediately performs a Ranged Attack against that Enemy Unit.")],
       weapons=[W("Assault", "Firefly Missiles", "14", "Flying", "8", "4+", "Light, Armoured", "D3", "1", ["ANTI-EVADE (1)"])],
       upgrades=[],
-      notes=["Combat role and base size are not on the photographed side, and starcraft-builder.com does not list them either. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
+      notes=["Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
              "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed."]),
 ]
-# Summoned, so it never costs anything; grouped with the other Stukov's Forces entries for the roster's PREVIEW notice.
-for _u in ZERG:
-    if _u["id"] == "infested-missile-turret":
-        _u["cost_source"] = BUILDER_SRC
-        _u["notes"] = [n for n in _u["notes"] if n != NO_COST]
 
 # ---------------------------------------------------------------- CARDS
 T, P_, Z = "Terran", "Protoss", "Zerg"
-SLOT_NOTE = ("Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); "
-             "faction tags are not shown there and are recorded as Zerg only.")
 STUKOVS_CREEP = ("Any", "Stukov's Creep", "Passive",
                  "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield. Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT.")
-CREEP_NOTE = ("Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. "
-              "Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). "
-              "Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).")
+VIRUS_NOTE = "Virus Card (printed card type). Offered only to a Faction Card that requires one (Stukov's Forces, Infestation)."
 
 
 def CARD(id, name, kind, race, tags, slots, res_val, abilities, unique=False, notes=None):
@@ -255,47 +213,49 @@ def CARD(id, name, kind, race, tags, slots, res_val, abilities, unique=False, no
     return {"id": id, "name": name, "kind": kind, "race": race, "faction_tags": tags, "unique": unique,
             "slots": slots, "resource": {"type": res_type, "value": res_val},
             "abilities": [{"phase": p, "name": n, "type": t, "text": x} for p, n, t, x in abilities],
-            "card_version": V, "corrections": [], "notes": (notes or []) + ([] if kind == "Faction" else [NO_COST]), "provisional": True}
+            "card_version": V, "corrections": [], "notes": notes or []}
 
 
 CARDS = [
+    CARD("barracks-reactor", "Barracks (Reactor)", "Tactical", T, ["Terran"], {"Core": 3}, 1, [
+        ("Movement", "Go! Go! Go!", "Active", "The active Biological Unit performs a 2\" Move action. This does not count towards its action limit."),
+        ("Assault", "Terran Charge", "Reaction", "Immediately after a Friendly Biological Unit completes a successful Charge, resolve the IMPACT (1) 4+ effect."),
+    ], unique=True),
     CARD("taldarim", "Tal'darim", "Faction", P_, ["Protoss", "Tal'darim"], {"Core": 4, "Elite": 1, "Hero": 1}, None, [
         ("Any", "Chain of Ascension", "Passive", "Calculate the total lost Supply of all Friendly Units. While this total is: 4 or more: All your Units' first used weapons gain PRECISION (1). 6 or more: All your Units' first used weapons gain CRITICAL HIT (1)."),
         ("Movement", "Proxy Pylon", "Active", "If there is no Friendly Tal'darim Pylon on the battlefield, set a Friendly Tal'darim Pylon Unit anywhere on the GROUND LEVEL of the battlefield more than 10\" away from any Enemy model. This Round, the Tal'darim Pylon is not eligible to use its Special Abilities (excluding Structure)."),
-    ], unique=True, notes=["Both sides photographed (17 Nov 2026): Faction Card, UNIQUE, tags Protoss and Tal'darim, Supply 4x Core, 1x Elite, 1x Hero.",
-                           "No PE value is printed on either side (other Faction Cards print one), so this card generates no PE when Exhausted, as printed."]),
+    ], unique=True, notes=["No PE value is printed on either side (other Faction Cards print one), so this card generates no PE when Exhausted, as printed."]),
     CARD("stukovs-forces", "Stukov's Forces", "Faction", Z, ["Zerg", "Stukov's Forces"], {"Core": 4, "Elite": 2, "Hero": 1}, 1, [
         ("Any", "Ashes of the UED", "Passive", "During Army Building, you may include Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags in your army. Those Units gain the Infested Combat Tag. Treat any CP cost for those Units' Special Abilities as BM. These Units cannot gain the BURROWED Status."),
         ("Any", "Infestation", "Passive", "During Army Building, select exactly one Virus Card and add it to their Army List, paying its listed cost (if any)."),
         ("Movement", "Hostile Incubation", "Active", "If there is no Friendly Infested Missile Turret on the battlefield, set a Friendly Infested Missile Turret Unit anywhere on the GROUND LEVEL of the battlefield more than 10\" away from any Enemy model. This Round, the Infested Missile Turret is not eligible to use its Special Abilities (excluding Structure)."),
-    ], unique=True, notes=["Only the rules side of this card was photographed. Army slots 4x Core, 2x Elite, 1x Hero and BM 1 are from starcraft-builder.com (28 Nov 2026). Faction tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as printed on every other Faction Card.",
-                           "Ashes of the UED is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags (currently Goliath and Siege Tank) may be added. The tracker pays their CP costs with BM cards."]),
+    ], unique=True, notes=["Ashes of the UED is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags (currently Goliath and Siege Tank) may be added. The tracker pays their CP costs with BM cards."]),
     CARD("robotics-support-bay", "Robotics Support Bay", "Tactical", P_, ["Protoss"], {"Elite": 2}, 1, [
         ("Movement", "Master of Robotics", "Active", "The active Mechanical Unit resolves the HEAL (2) effect."),
-    ], unique=True, notes=["Both sides photographed (17 Nov 2026): Tactical Card, UNIQUE, tag Protoss, Supply 2x Elite, PE 1."]),
-    CARD("infested-command-center", "Infested Command Center", "Tactical", Z, ["Zerg"], {"Elite": 1}, 1, [
+    ], unique=True),
+    CARD("infested-command-center", "Infested Command Center", "Tactical", Z, ["Zerg", "Stukov's Forces"], {"Elite": 1}, 1, [
         ("Movement", "Parasitic Bio-Toxins", "Reaction", "Immediately after a Friendly Infested Unit ends their action Within 8\" of an Enemy Unit. That Enemy Unit gains the INFESTATION Status, this effect is treated as a DEBUFF."),
         ("Movement", "Scanner Sweep", "Active", "Set a Faction Indicator anywhere on the battlefield. While Enemy Units are Within 6\" of this Faction Indicator, they lose the HIDDEN Status."),
-    ], unique=True, notes=[SLOT_NOTE]),
+    ], unique=True, notes=["Tagged Zerg and Stukov's Forces as printed, so only Stukov's Forces can take it (owner decision, 10 Dec 2026)."]),
     CARD("infested-barracks", "Infested Barracks", "Tactical", Z, ["Zerg"], {"Core": 1}, 1, [
         ("Movement", "For the Swarm!", "Active", "The active Biological Ground Unit performs a 2\" Move action. This does not count towards its action limit."),
-    ], notes=[SLOT_NOTE]),
+    ]),
     CARD("hive", "Hive", "Tactical", Z, ["Zerg"], {"Core": 1, "Elite": 1}, 1, [
         ("Movement", "Brutal Instinct", "Reaction", "Immediately after an Enemy Unit ends its Activation Within 12\" of a Friendly Ground Unit. That Friendly Unit gains or loses the BURROWED Status."),
         ("Movement", "Creep Spread", "Active", "Set a Creep Tumor token on the battlefield Within 6\" (Line of Sight is not required) of either a Friendly Entry Edge or an existing Friendly Creep Tumor token."),
-    ], unique=True, notes=[SLOT_NOTE]),
-    CARD("weighted-pustule", "Weighted Pustule", "Virus", Z, ["Zerg"], {}, None, [
+    ], unique=True),
+    CARD("weighted-pustule", "Weighted Pustule", "Virus", Z, ["Zerg", "Stukov's Forces"], {}, None, [
         ("Any", "Fetid Touch", "Passive", "While an Enemy Unit has the INFESTATION Status, it cannot resolve the PLACE and set effects and cannot be returned to Reserves."),
         STUKOVS_CREEP,
-    ], notes=[CREEP_NOTE]),
-    CARD("hungering-infestation", "Hungering Infestation", "Virus", Z, ["Zerg"], {}, None, [
+    ], unique=True, notes=[VIRUS_NOTE]),
+    CARD("hungering-infestation", "Hungering Infestation", "Virus", Z, ["Zerg", "Stukov's Forces"], {}, None, [
         ("Any", "Growing Infestation", "Passive", "While an Enemy Unit has the INFESTATION Status, it is not eligible to use or to be targeted by any Enemy Reaction Special Ability, except Restoration."),
         STUKOVS_CREEP,
-    ], notes=[CREEP_NOTE]),
-    CARD("healing-pathogen", "Healing Pathogen", "Virus", Z, ["Zerg"], {}, None, [
+    ], unique=True, notes=[VIRUS_NOTE]),
+    CARD("healing-pathogen", "Healing Pathogen", "Virus", Z, ["Zerg", "Stukov's Forces"], {}, None, [
         ("Any", "Universal Carrier", "Passive", "While an Enemy Unit has the INFESTATION Status, immediately after its supply is reduced or it is destroyed, target any Friendly Biological Unit Within 12\". This Friendly Unit resolves the HEAL (2) effect."),
         STUKOVS_CREEP,
-    ], notes=[CREEP_NOTE]),
+    ], unique=True, notes=[VIRUS_NOTE]),
 ]
 
 for _c in CARDS:
@@ -303,19 +263,9 @@ for _c in CARDS:
         _c["army_building"] = {"ability": "Ashes of the UED", "include": {"faction_tag": "Terran", "combat_tags": ["Ground", "Mechanical"]},
                                "grants_combat_tag": "Infested", "resource_as": "BM", "cannot_gain": "BURROWED"}
         _c["required_card"] = {"ability": "Infestation", "kind": "Virus"}
-        _c["cost_source"] = BUILDER_SRC  # its slots come from the builder; Faction Cards have no cost
-    if _c["id"] in ("infested-command-center", "infested-barracks", "hive",
-                    "weighted-pustule", "hungering-infestation", "healing-pathogen"):
-        builder_cost(_c)
-    # 30 Nov 2026: the site's slots, Unique and PE for these match the photographed cards; only the gas is new.
-    if _c["id"] == "robotics-support-bay":
-        builder_cost(_c, BUILDER_SRC_30, BUILDER_COST_30)
-    if _c["id"] == "taldarim":
-        builder_cost(_c, BUILDER_SRC_30, None)  # Faction Cards have no cost
 
-# Costs and compositions shown by starcraft-builder.com (owner decisions): the Stukov's Forces entries (infested-marine,
-# infested-trooper, stukov and the Zerg cards in GAS) on 28 Nov 2026; firebat, reaver, alarak, slayer and
-# robotics-support-bay on 30 Nov 2026. No Archon cost table lists them yet, so they stay PREVIEW.
+# Units and Upgrade Points, 24.11.2026. Every value here except Wild Mutation (10 -> 0) is the one starcraft-builder.com
+# showed in late November; Barracks (Reactor) is new.
 COSTS = {
     "firebat": {"compositions": [(4, 160, 1), (6, 210, 2)], "upgrades": {"Incinerator Gauntlets": ("-", [20, 20]), "Need a Light?": ("-", [20, 20])}},
     "reaver": {"compositions": [(1, 200, 2)], "upgrades": {"Solarite Scarab": ("-", [20]), "Phasing Scarab": ("-", [20]), "Shuttle": ("-", [20])}},
@@ -326,9 +276,9 @@ COSTS = {
         "Infested Missile Launcher - Acid Blast": ("SPECIALIST, FOR Infested C-14 Rifle", [20]),
         "Infested Missile Launcher - Scourgeshot": ("SPECIALIST, FOR Infested C-14 Rifle", [20]),
         "Plagued Munitions": ("-", [10]),
-        "Wild Mutation": ("FOR Infested C-14 Rifle", [10])}},
+        "Wild Mutation": ("FOR Infested C-14 Rifle", [0])}},
     "infested-trooper": {"compositions": [(3, 210, 1)], "upgrades": {}},
     "stukov": {"compositions": [(1, 240, 1)], "upgrades": {}},
 }
-GAS = {"robotics-support-bay": 35,"infested-command-center": 30, "infested-barracks": 30, "hive": 35,
+GAS = {"barracks-reactor": 35, "robotics-support-bay": 35, "infested-command-center": 30, "infested-barracks": 30, "hive": 35,
        "weighted-pustule": 5, "hungering-infestation": 10, "healing-pathogen": 0}

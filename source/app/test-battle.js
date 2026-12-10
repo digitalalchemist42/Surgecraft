@@ -92,6 +92,17 @@ s = B.suggestion(C,r,bfi); eq("Red player: Marker 2 (Blue) lvl 3 + Marker 5 (Neu
 B.setMarker(C,bfi,3,"opp"); bfi.markers[3].lvl = 2; s = B.suggestion(C,r,bfi); eq("opponent (Blue) scores Red Marker 3 at its level", s.opp.total, 2);
 const rfs = mk("Terran","terran-armed-forces",["barracks"],[["marine",6]],"skirmish"); const bfs = B.create(C, rfs, { missionId: "fire-in-the-sky", color: "blue" });
 eq("Fire in the Sky Skirmish: pool 3, +2, lead 8, Markers 1, 2, 5", [B.supply(C,rfs,bfs).pool, B.mission(C,bfs).supply_per_round, B.mission(C,bfs).special_win_lead, Object.keys(bfs.markers).map(Number)], [3,2,8,[1,2,5]]);
+// --- Media Blitz (cards v1.10.26): Rounds 2 & 3 own 1 / Opponent's 2 / Neutral 3; Rounds 4 & 5 Opponent's 1 / Neutral 2 ---
+const bmb = B.create(C, r, { missionId: "media-blitz", color: "red" });
+eq("Media Blitz Standard: pool 6, +2, 5 Rounds, lead 10, all Markers Activated", [B.supply(C,r,bmb).pool, B.mission(C,bmb).supply_per_round, B.mission(C,bmb).game_length, B.mission(C,bmb).special_win_lead, Object.keys(bmb.markers).every(n => bmb.markers[n].on)], [6,2,5,10,true]);
+bmb.phase = 4; B.setMarker(C,bmb,1,"me"); B.setMarker(C,bmb,2,"me"); B.setMarker(C,bmb,5,"me"); B.setMarker(C,bmb,4,"opp");
+s = B.suggestion(C,r,bmb); eq("Media Blitz Round 1: Markers do not score", [s.me.total, s.opp.total], [0,0]);
+bmb.round = 2; s = B.suggestion(C,r,bmb); eq("Round 2, Red: own 1 ×1 + Blue 2 ×2 + Neutral 5 ×3 = 6; opp (Blue) holds own-colour 4 = 1", [s.me.total, s.opp.total], [6,1]);
+bmb.round = 3; s = B.suggestion(C,r,bmb); eq("Round 3 same values", s.me.total, 6);
+bmb.round = 4; s = B.suggestion(C,r,bmb); eq("Round 4, Red: own 1 scores 0, Blue 2 ×1 + Neutral 5 ×2 = 3; opp own-colour 4 = 0", [s.me.total, s.opp.total], [3,0]);
+eq("Round 4: own-colour Marker shown as a note with no VP", s.me.lines.some(l => l.note && /own colour \(1\): no VP/.test(l.label)), true);
+const rmb = mk("Terran","terran-armed-forces",["barracks"],[["marine",6]],"skirmish"); const bms = B.create(C, rmb, { missionId: "media-blitz", color: "blue" });
+eq("Media Blitz Skirmish: pool 3, +1, lead 8, Markers 1, 2, 5", [B.supply(C,rmb,bms).pool, B.mission(C,bms).supply_per_round, B.mission(C,bms).special_win_lead, Object.keys(bms.markers).map(Number)], [3,1,8,[1,2,5]]);
 // --- Divide and Conquer ---
 const bd = B.create(C, r, { missionId: "divide-and-conquer", color: "red" }); bd.phase = 4; bd.si.quartersMe = 2; bd.si.quartersOpp = 1; B.setMarker(C,bd,5,"opp");
 s = B.suggestion(C,r,bd); eq("Divide and Conquer round 1: 2 quarters; opp 1 quarter + 2 for Marker 5 (+ reserves not counted before final round)", [s.me.total, s.opp.total], [2,3]);

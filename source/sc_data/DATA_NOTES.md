@@ -1,12 +1,38 @@
 # StarCraft TMG — Verified Card Dataset Notes
 
-Source of truth for the roster app: `starcraft_tmg_data.json` (built from visual transcription of every card, cross-checked against the PDF text layer and the Unit Cost Table — version 10.6, 09.10.2026, as reissued with the v1.09.26 cards).
+Source of truth for the roster app: `starcraft_tmg_data.json` (built from visual transcription of every card, cross-checked against the PDF text layer and the Units and Upgrade Points table dated 24.11.2026).
 
-## Contents (official cards, after the v1.09.26 card update, 2026-10-22; the v1.10.26 PREVIEW set below adds 12 units and 9 cards)
-- 45 unit entries: 38 fieldable, 7 summoned (Point Defense Drone, Pylon, Omega Worm, Roachling, Auto-Turret, Holo Decoy, Sabotage Drone)
-- 49 cards: 10 Faction, 36 Tactical, 3 Creep
-- 7 Mission Cards (each with Standard + Skirmish side), 7 Deployment Cards (Standard 54x36 side + Skirmish 36x36 side)
-- PREVIEW entries: only the v1.10.26 set in `cards_1010.py`. The build fails if any other entry is marked provisional.
+## Contents (all official, after the v1.10.26 card sheets, 2026-12-10)
+- 57 unit entries: 45 fieldable, 12 summoned (Point Defense Drone, Pylon, Omega Worm, Roachling, Auto-Turret, Holo Decoy, Sabotage Drone, Scarab, Solarite Scarab, Phasing Scarab, Tal'darim Pylon, Infested Missile Turret)
+- 59 cards: 12 Faction, 41 Tactical, 3 Creep, 3 Virus
+- 8 Mission Cards (each with Standard + Skirmish side), 8 Deployment Cards (Standard 54x36 side + Skirmish 36x36 side)
+- PREVIEW entries: none. `PREVIEW_OK` in `build.py` is empty, so the build fails if any entry is marked provisional.
+
+## v1.10.26 official card sheets and the 24.11.2026 cost table (2026-12-10)
+Sources (owner-supplied): `Protoss_Faction_4.pdf`, `StarCraft-Zerg-P2P-W4-Card-Sheets-A4_EN.pdf`, `StarCraft-Terran-P2P-W4-Card-Sheets-A4_EN.pdf` (all "December 2026, v.1.0", cards v1.10.26) and `StarCraft-TMG-Cost-Table-11.2026_EN.pdf` ("Units and Upgrade Points", 24.11.2026). **Owner decision (10 Dec 2026): these supersede starcraft-builder.com.** Every v1.10.26 entry lost PREVIEW and its `cost_source`; the roster's PREVIEW warnings no longer fire.
+
+**Checks performed:** every stat line and Supply bracket read from the rendered card pages (12 units, all match); every weapon row read from the text layer (all match); every ability, weapon and upgrade compared word for word with the text layer in both directions (only differences: the typo corrections already listed below, and the Firebat casing below); every cell of the cost table transcribed (`source/upd1210/costs1124.py`) and compared programmatically with the built data, after the build: 0 mismatches. No cell of the cost table is marked green or red (the legend is printed, nothing uses it).
+
+**Cost table changes:** Infested Marine **Wild Mutation 10 → 0**. New: **Barracks (Reactor) 35 gas**. Every other value, including every one taken from starcraft-builder.com on 28 and 30 Nov, matches the table.
+
+**Card changes (printed values replace earlier assumptions or site values):**
+- **Phasing Scarab** base 32 mm → **50 mm** (the site's 32 mm was wrong).
+- **Tal'darim Pylon** combat role Damage Dealer → **Tactician** (80 mm confirmed).
+- **Infested Missile Turret** role and base were unknown: **Tactician, 80 mm**.
+- **Firebat Stimpack**: "This **Unit** suffers… This **Unit** gains…" (the photograph had been read as lower case).
+- **Virus Cards** (Healing Pathogen, Weighted Pustule, Hungering Infestation): card type **Virus Card** now printed (the assumption is confirmed); **UNIQUE**; tags **Zerg + Stukov's Forces**; Supply "-".
+- **Infested Command Center**: tags **Zerg + Stukov's Forces**, so only Stukov's Forces can take it (owner decision: as printed).
+- New card **Barracks (Reactor)**: Terran Tactical Card, UNIQUE, tag Terran, Supply 3× Core, CP 1. Go! Go! Go! (Movement, Active), Terran Charge (Assault, Reaction).
+
+**Confirmed as stored:** army slots, roles and bases of Alarak (Hero, Damage Dealer, 40 mm), Slayer (Elite, Damage Dealer, 80 mm), Reaver, Infested Trooper (Elite, Damage Dealer, 40 mm), Infested Marine (Core), Firebat (Core), Scarab and Solarite Scarab (50 mm), Stukov (Hero, Tactician, 40 mm); no upgrades on Alarak, Slayer or Infested Trooper; Scarab Combat Tags Psionic, Ground; Stukov's Forces Faction Card (UNIQUE, Zerg + Stukov's Forces, 4 Core / 2 Elite / 1 Hero, BM 1); Infested Barracks (1 Core, not Unique), Hive (UNIQUE, 1 Elite + 1 Core); Tal'darim (no PE printed on either side); Robotics Support Bay (UNIQUE, 2 Elite, PE 1, tag Protoss).
+
+**Owner decision — Stukov (10 Dec 2026):** Plague Warden and Bio-Kill Switch are printed on the UPGRADE side, but the 24.11.2026 table lists no upgrades for Stukov. Kept as built-in abilities (always available, no cost), as for Zagara's Broodmother.
+
+**New scenario cards:**
+- Mission **Media Blitz** (v1.10.26): Standard 6 Supply, +2/Round, 5 Rounds, ends at a 10 VP lead; Skirmish 3, +1, 5, 8. All Mission Markers Activated. End of Round 2 & 3: 1 VP per Controlled Marker of your colour, 2 per Opponent's colour, 3 per Neutral; End of Round 4 & 5: 1 per Opponent's colour, 2 per Neutral (own colour nothing). Typo normalized: "Gain 1 VPs" → "Gain 1 VP". The Battle tab suggests these VP from Marker control and the colours of Part 9.2 Step 4 (owner decision); own-colour Markers in Rounds 4 and 5 are listed with no VP.
+- Deployment **The Long March for Aiur** (Standard; the card also prints "Created by Dark Swarm") / **Blood Bath** (Skirmish). The card prints v1.09.26 although it ships with the December 2026 sheets. Map images cut from Protoss Faction 4 p.12; geometry not transcribed (same as the other deployments).
+
+**Art (owner decision: replace the photograph crops):** `source/upd1210/extract_1210.py`. Unit portraits for all 12 units from the card sheets' art faces; card art for Tal'darim, Robotics Support Bay, Stukov's Forces, the three Virus Cards, Infested Barracks, Infested Command Center, Hive and Barracks (Reactor); miniature cut-outs for Firebat, Stukov, Infested Marine, Infested Trooper, Alarak, Slayer and Reaver from the 24.11.2026 cost table (about 120 px in the PDF, smaller than the earlier photograph crops); The Long March for Aiur / Blood Bath maps. Summoned units still have no miniature (the app shows their portrait).
 
 ## Terrain maps (2026-11-16)
 Source: Full Rules, Map Layouts (printed pages 115-124), and Part 9.3 Battlefield Setup. Extracted by `source/terrain/extract_terrain.py` into `terrain.json` and `img/terrain/`.
@@ -17,7 +43,9 @@ Source: Full Rules, Map Layouts (printed pages 115-124), and Part 9.3 Battlefiel
 - Images are the printed maps cropped at 150 dpi (the placed image is larger than the part that shows on the page, so the crop keeps only the visible map). Piece positions are not transcribed as data.
 - The Battlefield Setup order in the app is a short restatement of Part 9.3, not the printed wording. The Terrain Density Guidelines are not in the app (owner chose maps, roll and setup steps only).
 
-## v1.10.26 cards from photographs (2026-11-15, updated 2026-11-17 twice, 2026-11-28, 2026-11-30) — PREVIEW; every entry priced from starcraft-builder.com
+## History: v1.10.26 cards from photographs (2026-11-15 to 2026-11-30) — superseded on 2026-12-10 by the section above
+Kept as a record of what was assumed before the official sheets. Where it disagrees with the section above, the section above is current.
+
 Source: the owner's photographs of printed v1.10.26 cards. Archon has published no card sheets and no cost table for these (downloads page checked 15 Nov 2026: cost table still 10.2026). Every entry is `provisional` (shown as PREVIEW) in `cards_1010.py`.
 
 **Owner decision (15 Nov 2026):** usable in the builder at **0 Minerals / 0 Gas** until a cost table lists them; a roster holding any of them gets a warning. Superseded: the Stukov's Forces set has used starcraft-builder.com costs since 28 Nov 2026 and the rest of the set since 30 Nov 2026 (both below), so no entry is at 0 any more. The 0-cost warning is still in the roster check for any future PREVIEW entry without a `cost_source`.
@@ -157,6 +185,7 @@ Rulebook 9.1 example roster now totals 1760 minerals / 195 gas at 10.6 costs.
 
 ## Open questions (not corrected — need publisher/FAQ or owner decision)
 - **Zagara – Broodmother** printed as an UPGRADE with no cost-table price (kept as a built-in ability, see above).
+- **Stukov – Plague Warden, Bio-Kill Switch** printed as UPGRADES with no cost-table price (kept as built-in abilities, owner decision 10 Dec 2026).
 - **Cocoon** (Zerg Tactical, 30 gas): no BM value printed.
 - **Sentry – Solid-Field Projectors** upgrade text is identical to the base Force Field ability (paid upgrade with no effect as printed).
 - **Kerrigan's Swarm slots**: card = 3 Core, 2 Elite, 1 Hero; rulebook 9.1.2 example says 3 Core, 1 Hero, 2 Support. Card used.

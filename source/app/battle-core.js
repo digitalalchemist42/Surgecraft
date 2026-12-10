@@ -443,6 +443,21 @@
         var lv = b.markers[n].lvl || 1;
         lines.push({ label: "Controlled Marker " + n + " (" + (affinity(n) === null ? "Neutral" : "Opponent's colour") + "), Sabotage Level " + lv, vp: lv });
       });
+    } else if (id === "media-blitz") {
+      /* Mission Card: End of Round 2 & 3: own colour 1, Opponent colour 2, Neutral 3. End of Round 4 & 5: Opponent colour 1, Neutral 2 (own colour scores nothing). */
+      if (!from2) lines.push({ label: "Mission Markers score from the End of Round 2", vp: 0, note: true });
+      else {
+        var early = b.round <= 3, rr = early ? "Rounds 2 & 3" : "Rounds 4 & 5";
+        var mb = [["own colour", held.filter(function (n) { return affinity(n) === mine; }), early ? 1 : 0],
+                  ["Opponent's colour", held.filter(function (n) { return affinity(n) !== null && affinity(n) !== mine; }), early ? 2 : 1],
+                  ["Neutral", held.filter(function (n) { return affinity(n) === null; }), early ? 3 : 2]];
+        mb.forEach(function (g) {
+          if (!g[1].length) return;
+          var lbl = g[1].length + " Controlled Marker" + (g[1].length > 1 ? "s" : "") + " " + g[0] + " (" + g[1].join(", ") + ")";
+          if (g[2]) lines.push({ label: lbl + " × " + g[2] + " (" + rr + ")", vp: g[1].length * g[2] });
+          else lines.push({ label: lbl + ": no VP in " + rr, vp: 0, note: true });
+        });
+      }
     } else if (id === "artefact-hunt") {
       if (final) {
         var per = b.side === "skirmish" ? 3 : 4, per2 = b.side === "skirmish" ? 1 : 2;

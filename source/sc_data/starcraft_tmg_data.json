@@ -2,8 +2,8 @@
  "meta": {
   "game": "StarCraft: Tabletop Miniatures Game",
   "sources": {
-   "unit_cards": "Terran/Protoss/Zerg Units 1 & 2 PDFs (unit cards v1.03.26-v1.06.26); Terran Update 3, Protoss Update 2, Zerg Update 3 (cards v1.09.26); v1.10.26 cards from photographs of the printed cards (PREVIEW, no published costs)",
-   "costs": "Unit Cost Table 10.6, 09.10.2026 as reissued with the v1.09.26 cards (with 10.6 Changelog)",
+   "unit_cards": "Terran/Protoss/Zerg Units 1 & 2 PDFs (unit cards v1.03.26-v1.06.26); Terran Update 3, Protoss Update 2, Zerg Update 3 (cards v1.09.26); Protoss Faction 4, Zerg and Terran P2P W4 card sheets (December 2026, cards v1.10.26)",
+   "costs": "Units and Upgrade Points 24.11.2026 (same values as Unit Cost Table 10.6, 09.10.2026 as reissued with the v1.09.26 cards, plus the v1.10.26 cards)",
    "rules": "Full Rules Part 9.1; Organized Play Rules"
   },
   "engagement_scales": [
@@ -2019,7 +2019,7 @@
      "name": "Stimpack",
      "type": "Active",
      "cost": "1 CP",
-     "text": "This unit suffers NON-LETHAL DAMAGE (2). This unit gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)."
+     "text": "This Unit suffers NON-LETHAL DAMAGE (2). This Unit gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)."
     },
     {
      "kind": "ability",
@@ -2093,11 +2093,8 @@
    ],
    "corrections": [],
    "notes": [
-    "Stimpack is worded as printed on this card ('This unit ... gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)').",
-    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "Stimpack is worded as printed ('This Unit gains BUFF Speed (3), its Perdition Flamethrower, and all Close Combat Weapons gain PRECISION (3)')."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "compositions": [
     {
      "models": 4,
@@ -3900,11 +3897,7 @@
    "corrections": [
     "Large printed 'Impassible Terrain'; corrected to Impassable Terrain."
    ],
-   "notes": [
-    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": [
     {
      "models": 1,
@@ -4002,12 +3995,7 @@
    "corrections": [
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
-   "notes": [
-    "Combat role and base size are not on the photographed side; Damage Dealer and 50 mm are from starcraft-builder.com (30 Nov 2026, owner decision).",
-    "The Combat Tags line is cut off in the photograph; Psionic, Ground taken from the Solarite and Phasing Scarab cards."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": []
   },
   {
@@ -4100,11 +4088,7 @@
    "corrections": [
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
-   "notes": [
-    "Combat role and base size are not on the photographed side; Damage Dealer and 50 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": []
   },
   {
@@ -4117,7 +4101,7 @@
    "army_slot": null,
    "combat_role": "Damage Dealer",
    "combat_range_indicator": null,
-   "base_mm": 32,
+   "base_mm": 50,
    "unique": false,
    "summoned": true,
    "card_version": "v1.10.26",
@@ -4197,11 +4181,7 @@
    "corrections": [
     "Nimble printed 'againts Attacks'; corrected to 'against'."
    ],
-   "notes": [
-    "Combat role and base size are not on the photographed side; Damage Dealer and 32 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": []
   },
   {
@@ -4314,12 +4294,7 @@
    ],
    "upgrades": [],
    "corrections": [],
-   "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Hero (it has Commander and Supply 1 like every other Hero; starcraft-builder.com also lists it as Hero). Combat role Damage Dealer and base 40 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades.",
-    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": [
     {
      "models": 1,
@@ -4436,12 +4411,7 @@
    "corrections": [
     "Bloodshard Blink printed 'BUFF ROA (1)'; shown as BUFF RoA (1)."
    ],
-   "notes": [
-    "The upgrade side of this card was not photographed: Army Slot is assumed to be Elite (as the Stalker; starcraft-builder.com also lists it as Elite). Combat role Damage Dealer and base 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision). starcraft-builder.com lists no upgrades.",
-    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": [
     {
      "models": 1,
@@ -4464,7 +4434,7 @@
     "Tal'darim"
    ],
    "army_slot": null,
-   "combat_role": "Damage Dealer",
+   "combat_role": "Tactician",
    "combat_range_indicator": null,
    "base_mm": 80,
    "unique": true,
@@ -4544,11 +4514,7 @@
    ],
    "upgrades": [],
    "corrections": [],
-   "notes": [
-    "Combat role and base size are not on the photographed side; Damage Dealer and 80 mm are from starcraft-builder.com (30 Nov 2026, owner decision)."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "compositions": []
   },
   {
@@ -6964,7 +6930,7 @@
      "replaces": "Infested C-14 Rifle",
      "specialist": false,
      "cost_by_composition": [
-      10
+      0
      ]
     }
    ],
@@ -6973,11 +6939,8 @@
    ],
    "notes": [
     "Wild Mutation is a Close Combat weapon printed 'FOR Infested C-14 Rifle' (a ranged weapon). Reproduced as printed.",
-    "starcraft-builder.com offers one composition only: 6 models, Supply 2, 160 Minerals.",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "The cost table lists one composition only: 6 models, Supply 2, 160 Minerals (the card's Supply Profile also prints 1-3 models)."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": [
     {
      "models": 6,
@@ -7110,12 +7073,7 @@
    ],
    "upgrades": [],
    "corrections": [],
-   "notes": [
-    "The upgrade side of this card was not photographed. Army Slot Elite, combat role Damage Dealer and base 40 mm are from starcraft-builder.com (earlier assumed Core; role and base 30 Nov 2026, owner decision). The builder shows no upgrades.",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "notes": [],
    "compositions": [
     {
      "models": 3,
@@ -7249,11 +7207,8 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "Plague Warden and Bio-Kill Switch are printed on the upgrade side of the photographed card but are stored as built-in abilities, as starcraft-builder.com shows them (no upgrade cost is listed for either) (owner decision, 28 Nov 2026).",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "Plague Warden and Bio-Kill Switch are printed on the card's UPGRADE side, but the cost table (24.11.2026) lists no upgrades for Stukov. Stored as built-in abilities, always available at no cost, as for Zagara's Broodmother (owner decision, 10 Dec 2026)."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": [
     {
      "models": 1,
@@ -7271,9 +7226,9 @@
     "Stukov's Forces"
    ],
    "army_slot": null,
-   "combat_role": null,
+   "combat_role": "Tactician",
    "combat_range_indicator": null,
-   "base_mm": null,
+   "base_mm": 80,
    "unique": true,
    "summoned": true,
    "card_version": "v1.10.26",
@@ -7360,11 +7315,9 @@
    "upgrades": [],
    "corrections": [],
    "notes": [
-    "Combat role and base size are not on the photographed side, and starcraft-builder.com does not list them either. Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
+    "Set on the battlefield by the Stukov's Forces Faction Card (Hostile Incubation).",
     "Detection is printed Within 8\" on this card (6\" on other cards). Reproduced as printed."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "compositions": []
   }
  ],
@@ -9105,6 +9058,41 @@
    "gas_cost": 40
   },
   {
+   "id": "barracks-reactor",
+   "name": "Barracks (Reactor)",
+   "kind": "Tactical",
+   "race": "Terran",
+   "faction_tags": [
+    "Terran"
+   ],
+   "unique": true,
+   "slots": {
+    "Core": 3
+   },
+   "resource": {
+    "type": "CP",
+    "value": 1
+   },
+   "abilities": [
+    {
+     "phase": "Movement",
+     "name": "Go! Go! Go!",
+     "type": "Active",
+     "text": "The active Biological Unit performs a 2\" Move action. This does not count towards its action limit."
+    },
+    {
+     "phase": "Assault",
+     "name": "Terran Charge",
+     "type": "Reaction",
+     "text": "Immediately after a Friendly Biological Unit completes a successful Charge, resolve the IMPACT (1) 4+ effect."
+    }
+   ],
+   "card_version": "v1.10.26",
+   "corrections": [],
+   "notes": [],
+   "gas_cost": 35
+  },
+  {
    "id": "taldarim",
    "name": "Tal'darim",
    "kind": "Faction",
@@ -9140,11 +9128,8 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Both sides photographed (17 Nov 2026): Faction Card, UNIQUE, tags Protoss and Tal'darim, Supply 4x Core, 1x Elite, 1x Hero.",
     "No PE value is printed on either side (other Faction Cards print one), so this card generates no PE when Exhausted, as printed."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
    "gas_cost": 0
   },
   {
@@ -9189,10 +9174,8 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed. Army slots 4x Core, 2x Elite, 1x Hero and BM 1 are from starcraft-builder.com (28 Nov 2026). Faction tags (Zerg, Stukov's Forces) and UNIQUE are assumed, as printed on every other Faction Card.",
     "Ashes of the UED is applied by the builder: Units with the Terran Faction Tag and both Ground and Mechanical Combat Tags (currently Goliath and Siege Tank) may be added. The tracker pays their CP costs with BM cards."
    ],
-   "provisional": true,
    "army_building": {
     "ability": "Ashes of the UED",
     "include": {
@@ -9210,7 +9193,6 @@
     "ability": "Infestation",
     "kind": "Virus"
    },
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 0
   },
   {
@@ -9239,12 +9221,7 @@
    ],
    "card_version": "v1.10.26",
    "corrections": [],
-   "notes": [
-    "Both sides photographed (17 Nov 2026): Tactical Card, UNIQUE, tag Protoss, Supply 2x Elite, PE 1.",
-    "Cost from starcraft-builder.com (checked 30 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (30 Nov 2026)",
+   "notes": [],
    "gas_cost": 35
   },
   {
@@ -9253,7 +9230,8 @@
    "kind": "Tactical",
    "race": "Zerg",
    "faction_tags": [
-    "Zerg"
+    "Zerg",
+    "Stukov's Forces"
    ],
    "unique": true,
    "slots": {
@@ -9280,11 +9258,8 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); faction tags are not shown there and are recorded as Zerg only.",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "Tagged Zerg and Stukov's Forces as printed, so only Stukov's Forces can take it (owner decision, 10 Dec 2026)."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 30
   },
   {
@@ -9313,12 +9288,7 @@
    ],
    "card_version": "v1.10.26",
    "corrections": [],
-   "notes": [
-    "Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); faction tags are not shown there and are recorded as Zerg only.",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "notes": [],
    "gas_cost": 30
   },
   {
@@ -9354,12 +9324,7 @@
    ],
    "card_version": "v1.10.26",
    "corrections": [],
-   "notes": [
-    "Only the rules side of this card was photographed. Army slots, Unique marking and BM are from starcraft-builder.com (28 Nov 2026); faction tags are not shown there and are recorded as Zerg only.",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
-   ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
+   "notes": [],
    "gas_cost": 35
   },
   {
@@ -9368,9 +9333,10 @@
    "kind": "Virus",
    "race": "Zerg",
    "faction_tags": [
-    "Zerg"
+    "Zerg",
+    "Stukov's Forces"
    ],
-   "unique": false,
+   "unique": true,
    "slots": {},
    "resource": {
     "type": "BM",
@@ -9393,11 +9359,8 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "Virus Card (printed card type). Offered only to a Faction Card that requires one (Stukov's Forces, Infestation)."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 5
   },
   {
@@ -9406,9 +9369,10 @@
    "kind": "Virus",
    "race": "Zerg",
    "faction_tags": [
-    "Zerg"
+    "Zerg",
+    "Stukov's Forces"
    ],
-   "unique": false,
+   "unique": true,
    "slots": {},
    "resource": {
     "type": "BM",
@@ -9431,11 +9395,8 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "Virus Card (printed card type). Offered only to a Faction Card that requires one (Stukov's Forces, Infestation)."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 10
   },
   {
@@ -9444,9 +9405,10 @@
    "kind": "Virus",
    "race": "Zerg",
    "faction_tags": [
-    "Zerg"
+    "Zerg",
+    "Stukov's Forces"
    ],
-   "unique": false,
+   "unique": true,
    "slots": {},
    "resource": {
     "type": "BM",
@@ -9469,11 +9431,8 @@
    "card_version": "v1.10.26",
    "corrections": [],
    "notes": [
-    "Only the rules side of this card was photographed, so its card type, faction tags and Unique marking are not printed there. Recorded as a Virus Card (the card type the Stukov's Forces Faction Card requires; these three cards carry Stukov's Creep and INFESTATION effects). Tags recorded as Zerg only; as a Virus Card it is offered only to Faction Cards that require one (Stukov's Forces).",
-    "Cost from starcraft-builder.com (checked 28 Nov 2026), which also marks it PREVIEW and gives no source; not from an Archon cost table."
+    "Virus Card (printed card type). Offered only to a Faction Card that requires one (Stukov's Forces, Infestation)."
    ],
-   "provisional": true,
-   "cost_source": "starcraft-builder.com (28 Nov 2026)",
    "gas_cost": 0
   }
  ],
@@ -9762,6 +9721,51 @@
      "Sabotage Action: Decrease or Increase that Mission Marker's Sabotage Level by 1 (to a minimum of 1 or maximum of 3)."
     ]
    }
+  },
+  {
+   "id": "media-blitz",
+   "name": "Media Blitz",
+   "source": "Protoss Faction 4 p.13 and Zerg P2P W4 card sheets p.7 (December 2026, cards v1.10.26)",
+   "standard": {
+    "deploy_supply": 6,
+    "supply_per_round": 2,
+    "game_length": 5,
+    "special_win_lead": 10,
+    "mission_parameters": [
+     "All Mission Markers are Activated."
+    ],
+    "scoring": [
+     "Score VPs equal to Enemy Supply destroyed this Round.",
+     "END OF ROUND 2 & 3:",
+     "Gain 1 VP for each Controlled Mission Marker that is associated with your colour.",
+     "Gain 2 VPs for each Controlled Mission Marker that is associated with Opponent colour.",
+     "Gain 3 VPs for each Controlled Mission Marker that is Neutral.",
+     "END OF ROUND 4 & 5:",
+     "Gain 1 VP for each Controlled Mission Marker that is associated with Opponent colour.",
+     "Gain 2 VPs for each Controlled Mission Marker that is Neutral."
+    ],
+    "additional": []
+   },
+   "skirmish": {
+    "deploy_supply": 3,
+    "supply_per_round": 1,
+    "game_length": 5,
+    "special_win_lead": 8,
+    "mission_parameters": [
+     "All Mission Markers are Activated."
+    ],
+    "scoring": [
+     "Score VPs equal to Enemy Supply destroyed this Round.",
+     "END OF ROUND 2 & 3:",
+     "Gain 1 VP for each Controlled Mission Marker that is associated with your colour.",
+     "Gain 2 VPs for each Controlled Mission Marker that is associated with Opponent colour.",
+     "Gain 3 VPs for each Controlled Mission Marker that is Neutral.",
+     "END OF ROUND 4 & 5:",
+     "Gain 1 VP for each Controlled Mission Marker that is associated with Opponent colour.",
+     "Gain 2 VPs for each Controlled Mission Marker that is Neutral."
+    ],
+    "additional": []
+   }
   }
  ],
  "deployments": [
@@ -9850,6 +9854,20 @@
    "notes": [
     "Deployment-zone and Mission Marker geometry is not yet transcribed; tracker should show the card image until it is."
    ]
+  },
+  {
+   "id": "the-long-march-for-aiur",
+   "standard": "The Long March for Aiur",
+   "skirmish": "Blood Bath",
+   "source": "Protoss Faction 4 p.12 and Zerg P2P W4 card sheets p.7 (December 2026 sheets; the card prints v1.09.26)",
+   "notes": [
+    "The Standard side also prints \"Created by Dark Swarm\" under the name.",
+    "Deployment-zone and Mission Marker geometry is not yet transcribed; tracker should show the card image until it is."
+   ],
+   "battlefield": {
+    "standard": "54x36",
+    "skirmish": "36x36"
+   }
   }
  ],
  "scenario_notes": [
