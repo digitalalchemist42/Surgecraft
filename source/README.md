@@ -24,6 +24,7 @@ Requirements: Python 3 with Pillow, Node.js, and Playwright with Chromium (for t
 | `terrain/` | `extract_terrain.py`: crops the terrain key and the nine pre-made maps from the Full Rules PDF (Map Layouts, pp. 115-124) into `img/terrain/` and writes `sc_data/terrain.json` (piece names and each map's printed Assembly requires list). The PDF is not included. `python3 -I source/terrain/extract_terrain.py <Full Rules.pdf> <out dir>`, then copy `<out>/img/terrain` to `app/img/terrain` and `<out>/terrain.json` to `sc_data/`. |
 | `rules/` | Scripts that rebuild the Rules panel's text, tables and pictures from the Core Rules Book PDF into `sc_data/rules.json` and `img/rules/`, with the 09.10.2026 Change Log applied to the Part 12 points. See `rules/README.md`. The PDF is not included. |
 | `archive/muster-v2/` | The app as it was at Version 2 (26 Sep 2026, then called StarCraft Muster). Reference only; the build does not read it. |
+| `update/` | **Start here for a card or cost update.** `compare.py` (reads any mix of Archon card sheets and cost table and writes a report of every difference from the data, plus a stat-line image), `art.py` (cuts portraits, card art, miniatures and deployment maps by name), `pdfread.py` (the PDF reader both use). See `update/README.md`. |
 | `upd1210/` | December 2026 card sheets and 24.11.2026 cost table: `extract_1210.py` (unit portraits, card art, miniature cut-outs and The Long March for Aiur / Blood Bath maps from the PDFs), `costs1124.py` (transcription of the 24.11.2026 table, used to check the built data), `wordcheck.py` (word-by-word comparison of stored ability text with the card sheets' text layer). The PDFs are not included; they go in `/home/claude/upd1210/pdf/`. |
 | `upd1110/` | v1.10.26 photograph tools: `crop.py` and `art.py` (crop boxes for portraits and card art from the owner's photographs of the printed cards). The photographs are not included. |
 | `upd1026/` | v1.09.26 card update tools: `extract_1009.py` (unit portraits, card art and the One Bridge Too Close maps from the update PDFs), `cmp_text.py` (checks every ability and weapon in `cards_1009.py` against the PDF text layer), `costs1026.json` (parse of the reissued cost table). The PDFs themselves are not included; they go in `/home/claude/upd1026/pdf/`. |
@@ -73,6 +74,9 @@ rm -rf /tmp/pwa-site && cp -r out/surgecraft-site /tmp/pwa-site && (cd /tmp/pwa-
 - Claude artifacts: SurgeCraft (shared by link) is `starcraft-muster.html`; SurgeCraft v3.1 (private) is the same page with the title `SurgeCraft v3.1`. Image files are published alongside as `img/...`.
 
 ## Adding cards
+
+For a new set of Archon PDFs, start with `update/README.md`: `compare.py` lists every difference and transcribes new cards into `parsed.json`; `art.py` cuts the pictures. Then:
+
 
 1. Add the unit or card to the right `sc_data` file, and its cost to `costs.py` (or the `COSTS` and `GAS` dicts in `cards_1009.py`). A preview transcription can be marked `provisional=True` so the app labels it PREVIEW and counts it as 0 Minerals / 0 Gas with a roster warning. `build.py` accepts a provisional entry only if its id is in `PREVIEW_OK` (empty since 10 Dec 2026: every card is official); any other provisional entry is an error. When a cost table lists a preview card, add its cost and remove the flag.
 2. Add art: `app/img/units/<id>.webp` (306x646 portrait), `app/img/minis/<id>.webp`, `app/img/cards/<id>.webp`. (Terrain map images are `app/img/terrain/`; rulebook pictures are `app/img/rules/`.)
